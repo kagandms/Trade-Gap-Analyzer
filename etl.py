@@ -55,7 +55,7 @@ class TradeGapETL:
         self.api_key = os.getenv("COMTRADE_API_KEY")
         self.db_url = os.getenv("DATABASE_URL")
         self.target_partner_m49 = '643' # Russia
-        self.target_period = '2023'
+        self.target_periods = ['2023', '2024'] # Multi-period support
         
         if not self.db_url:
             raise ValueError("DATABASE_URL environment variable is not set.")
@@ -77,14 +77,14 @@ class TradeGapETL:
     def get_iso_from_m49(self, m49_code: str) -> Optional[str]:
         return self.country_mapping.get(str(m49_code))
 
-    def fetch_data(self, reporter: str, partner: str, flow_code: str = 'M,X') -> Optional[Dict[str, Any]]:
+    def fetch_data(self, reporter: str, partner: str, period: str, flow_code: str = 'M,X') -> Optional[Dict[str, Any]]:
         """
-        Fetches trade data for a specific reporter-partner pair.
+        Fetches trade data for a specific reporter-partner pair and period.
         """
         params = {
             'reporterCode': reporter,
             'partnerCode': partner,
-            'period': self.target_period,
+            'period': period,
             'cmdCode': 'AG6',          # All HS-6 codes
             'flowCode': flow_code,     # M=Import, X=Export
             'format': 'json',
@@ -235,8 +235,10 @@ class TradeGapETL:
         """
         Main execution method.
         Iterates through all mapped countries to fetch Mirror Statistics (Bilateral).
+        Supports multiple periods (e.g., 2023, 2024).
         """
-        logger.info(f"Starting Trade Gap Analysis Pipeline for Period: {self.target_period}")
+        logger.info(f"Starting Trade Gap Analysis Pipeline")
+        logger.info(f"Periods: {self.target_periods}")
         logger.info(f"Target Partner: {self.target_partner_m49} (Russia)")
         
         if not self.country_mapping:
@@ -275,27 +277,33 @@ class TradeGapETL:
         total_countries = len(reporters_sorted)
         logger.info(f"Queue optimized. Top priority: {[self.get_iso_from_m49(c) for c in reporters_sorted[:10]]}")
 
-        for idx, country_code in enumerate(reporters_sorted):
-            country_iso = self.get_iso_from_m49(country_code)
-            if not country_iso:
-                continue
+        # --- Iterate Over Each Period ---
+        for current_period in self.target_periods:
+            logger.info(f"\n{'='*60}")
+            logger.info(f"STARTING PERIOD: {current_period}")
+            logger.info(f"{'='*60}")
             
-            logger.info(f"[{idx+1}/{total_countries}] Processing {country_iso}...")
+            for idx, country_code in enumerate(reporters_sorted):
+                country_iso = self.get_iso_from_m49(country_code)
+                if not country_iso:
+                    continue
+                
+                logger.info(f"[{current_period}] [{idx+1}/{total_countries}] Processing {country_iso}...")
 
-            # ---------------------------------------------------------
-            # 1. Direct Flow: Country -> Russia (Reported Export)
-            # ---------------------------------------------------------
-            # NOTE: We only fetch Country -> Russia flows.
-            # Russia does not report detailed trade data to UN Comtrade,
-            # so "Russia -> Country" queries return empty/minimal data.
-            # Skipping them halves API calls with zero data loss.
-            # ---------------------------------------------------------
-            data_direct = self.fetch_data(reporter=country_code, partner=self.target_partner_m49)
-            if data_direct:
-                df_direct = self.clean_and_validate_data(data_direct)
-                if not df_direct.empty:
-                    # Idempotent Load: Scope is (Reporter=Country, Partner=Russia)
-                    self.load_to_db_idempotent(df_direct, reporter_iso=country_iso, partner_iso=target_partner_iso, period_year=self.target_period)
+                # ---------------------------------------------------------
+                # Direct Flow: Country -> Russia (Reported Export)
+                # ---------------------------------------------------------
+                # NOTE: We only fetch Country -> Russia flows.
+                # Russia does not report detailed trade data to UN Comtrade,
+                # so "Russia -> Country" queries return empty/minimal data.
+                # Skipping them halves API calls with zero data loss.
+                # ---------------------------------------------------------
+                data_direct = self.fetch_data(reporter=country_code, partner=self.target_partner_m49, period=current_period)
+                if data_direct:
+                    df_direct = self.clean_and_validate_data(data_direct)
+                    if not df_direct.empty:
+                        # Idempotent Load: Scope is (Reporter=Country, Partner=Russia, Period)
+                        self.load_to_db_idempotent(df_direct, reporter_iso=country_iso, partner_iso=target_partner_iso, period_year=current_period)
                     
         logger.info("Pipeline Execution Completed.")
 
