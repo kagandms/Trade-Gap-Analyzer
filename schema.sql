@@ -14,3 +14,7 @@ CREATE TABLE IF NOT EXISTS trade_flows (
 
 -- Index for faster querying by period and reporting country
 CREATE INDEX IF NOT EXISTS idx_trade_flows_period_reporter ON trade_flows (period, reporter_iso);
+
+-- Unique constraint to prevent duplicate records
+ALTER TABLE trade_flows 
+ADD CONSTRAINT unique_trade_entry UNIQUE (period, reporter_iso, partner_iso, flow_code, hs_code);
