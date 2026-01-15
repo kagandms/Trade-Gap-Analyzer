@@ -251,10 +251,36 @@ class TradeGapETL:
              logger.error("Target Partner ISO not found in mapping. Aborting.")
              return
 
-        for country_code in reporters:
+        # --- Priority Queue: Fetch Major Partners First ---
+        # Ordering based on approximate trade volume importance to Russia
+        PRIORITY_ISOS = [
+            'CHN', # China (Top Partner)
+            'TUR', # Turkey (Major Hub)
+            'IND', # India (Major Energy Buyer)
+            'DEU', 'ITA', 'NLD', 'FRA', # Major EU Economies
+            'BLR', 'KAZ', 'ARM', 'KGZ', 'UZB', # EAEU / CIS Neighbors
+            'ARE', 'SAU', 'BRA', 'EGY', # Global South / BRICS+
+            'USA', 'JPN', 'KOR' # G7 (Sanctions impact analysis)
+        ]
+
+        def get_priority_index(m49_code):
+            iso = self.get_iso_from_m49(m49_code)
+            if iso and iso in PRIORITY_ISOS:
+                return PRIORITY_ISOS.index(iso)
+            return 9999 # Non-priority countries last
+
+        # Sort reporters: Priority countries first (by index), then others
+        reporters_sorted = sorted(reporters, key=get_priority_index)
+        
+        total_countries = len(reporters_sorted)
+        logger.info(f"Queue optimized. Top priority: {[self.get_iso_from_m49(c) for c in reporters_sorted[:10]]}")
+
+        for idx, country_code in enumerate(reporters_sorted):
             country_iso = self.get_iso_from_m49(country_code)
             if not country_iso:
                 continue
+            
+            logger.info(f"[{idx+1}/{total_countries}] Processing {country_iso}...")
 
             # ---------------------------------------------------------
             # 1. Direct Flow: Country -> Russia (Reported Export)
