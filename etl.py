@@ -285,22 +285,17 @@ class TradeGapETL:
             # ---------------------------------------------------------
             # 1. Direct Flow: Country -> Russia (Reported Export)
             # ---------------------------------------------------------
+            # NOTE: We only fetch Country -> Russia flows.
+            # Russia does not report detailed trade data to UN Comtrade,
+            # so "Russia -> Country" queries return empty/minimal data.
+            # Skipping them halves API calls with zero data loss.
+            # ---------------------------------------------------------
             data_direct = self.fetch_data(reporter=country_code, partner=self.target_partner_m49)
             if data_direct:
                 df_direct = self.clean_and_validate_data(data_direct)
                 if not df_direct.empty:
                     # Idempotent Load: Scope is (Reporter=Country, Partner=Russia)
                     self.load_to_db_idempotent(df_direct, reporter_iso=country_iso, partner_iso=target_partner_iso, period_year=self.target_period)
-            
-            # ---------------------------------------------------------
-            # 2. Reverse Flow: Russia -> Country (Reported Import)
-            # ---------------------------------------------------------
-            data_reverse = self.fetch_data(reporter=self.target_partner_m49, partner=country_code)
-            if data_reverse:
-                df_reverse = self.clean_and_validate_data(data_reverse)
-                if not df_reverse.empty:
-                    # Idempotent Load: Scope is (Reporter=Russia, Partner=Country)
-                    self.load_to_db_idempotent(df_reverse, reporter_iso=target_partner_iso, partner_iso=country_iso, period_year=self.target_period)
                     
         logger.info("Pipeline Execution Completed.")
 
