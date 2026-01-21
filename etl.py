@@ -136,7 +136,16 @@ class TradeGapETL:
     RETRY_JITTER_MAX = 5  # Random jitter 0-5 seconds
 
     def __init__(self, resume: bool = False):
-        self.api_key = os.getenv("COMTRADE_API_KEY")
+        # Improvement: Multi-Key Support
+        raw_keys = os.getenv("COMTRADE_API_KEY", "")
+        self.api_keys = [k.strip() for k in raw_keys.split(',') if k.strip()]
+        self.current_key_idx = 0
+        
+        # Use first key initially
+        self.api_key = self.api_keys[0] if self.api_keys else None
+        if self.api_keys:
+            logger.info(f"Loaded {len(self.api_keys)} API keys. Starting with Key #1.")
+        
         self.db_url = os.getenv("DATABASE_URL")
         
         # Improvement #2: Configurable Targets
@@ -274,6 +283,18 @@ class TradeGapETL:
         
         headers = {'Ocp-Apim-Subscription-Key': self.api_key} if self.api_key else {}
         
+    # ============================================================
+    # IMPROVEMENT: Key Rotation Logic
+    # ============================================================
+    def rotate_key(self) -> bool:
+        """Switch to next available API key if quota exceeded."""
+        if self.current_key_idx + 1 < len(self.api_keys):
+            self.current_key_idx += 1
+            self.api_key = self.api_keys[self.current_key_idx]
+            logger.info(f"🔄 Quota Exceeded. Switching to API Key #{self.current_key_idx + 1}...")
+            return True
+        return False
+
     # ============================================================
     # IMPROVEMENT #1 & #6: Exponential Backoff with Jitter
     # IMPROVEMENT #8: Smart Pagination (100k Limit Handling)
@@ -681,64 +702,74 @@ class TradeGapETL:
                 country_start_time = time.time()
                 logger.info(f"[{current_period}] [{idx + 1}/{total_countries}] Processing {country_iso}...")
 
-                try:
-                    # Fetch data with retry
-                    data_direct = self.fetch_data_with_retry(
-                        reporter=country_code,
-                        partner=self.target_partner_m49,
-                        period=current_period
-                    )
-                    
-                    db_time = 0.0
-                    records = 0
-                    
-                    if data_direct is not None:
-                        # Success (either data or empty list)
-                        df_direct = self.clean_and_validate_data(data_direct)
-                        records = len(df_direct)
+                while True:  # Retry loop for Key Rotation
+                    try:
+                        # Fetch data with retry
+                        data_direct = self.fetch_data_with_retry(
+                            reporter=country_code,
+                            partner=self.target_partner_m49,
+                            period=current_period
+                        )
                         
-                        if not df_direct.empty:
-                            db_time = self.load_to_db_idempotent(
-                                df_direct,
-                                reporter_iso=country_iso,
-                                partner_iso=target_partner_iso,
-                                period_year=current_period
-                            )
-                            self.metrics["countries_with_data"] += 1
-                            logger.info(f"  > Saved {records} records.")
+                        db_time = 0.0
+                        records = 0
+                        
+                        if data_direct is not None:
+                            # Success (either data or empty list)
+                            df_direct = self.clean_and_validate_data(data_direct)
+                            records = len(df_direct)
+                            
+                            if not df_direct.empty:
+                                db_time = self.load_to_db_idempotent(
+                                    df_direct,
+                                    reporter_iso=country_iso,
+                                    partner_iso=target_partner_iso,
+                                    period_year=current_period
+                                )
+                                self.metrics["countries_with_data"] += 1
+                                logger.info(f"  > Saved {records} records.")
+                            else:
+                                # Success but no data found
+                                self.no_data_countries[current_period].append(country_iso)
+                                self.metrics["countries_no_data"] += 1
+                                logger.info(f"  > No trade data found for {country_iso}.")
                         else:
-                            # Success but no data found
-                            self.no_data_countries[current_period].append(country_iso)
-                            self.metrics["countries_no_data"] += 1
-                            logger.info(f"  > No trade data found for {country_iso}.")
-                    else:
-                        # Improvement #1: Handle API Errors correctly
-                        # Do NOT add to no_data_countries if API failed
-                        logger.error(f"  > SKIPPING {country_iso} due to API Error (not marking as 'no data').")
-                        self.metrics["api_errors"] += 1
-                    
-                    # Record per-country metrics
-                    country_elapsed = time.time() - country_start_time
-                    self.metrics["countries_processed"] += 1
-                    self.metrics["per_country"].append({
-                        "period": current_period,
-                        "country_iso": country_iso,
-                        "records": records,
-                        "total_time_sec": round(country_elapsed, 2),
-                        "db_time_sec": round(db_time, 2)
-                    })
-                    
-                    # Save checkpoint after each country (ONLY if successful)
-                    self.save_checkpoint(current_period, idx, country_iso)
+                            # Improvement #1: Handle API Errors correctly
+                            # Do NOT add to no_data_countries if API failed
+                            logger.error(f"  > SKIPPING {country_iso} due to API Error (not marking as 'no data').")
+                            self.metrics["api_errors"] += 1
+                        
+                        # Record per-country metrics
+                        country_elapsed = time.time() - country_start_time
+                        self.metrics["countries_processed"] += 1
+                        self.metrics["per_country"].append({
+                            "period": current_period,
+                            "country_iso": country_iso,
+                            "records": records,
+                            "total_time_sec": round(country_elapsed, 2),
+                            "db_time_sec": round(db_time, 2)
+                        })
+                        
+                        # Save checkpoint after each country (ONLY if successful)
+                        self.save_checkpoint(current_period, idx, country_iso)
+                        
+                        # Break the while loop on success/handled failure
+                        break
 
-                except QuotaExceededError as e:
-                    logger.critical(f"\n{'!'*60}\n🛑 QUOTA EXCEEDED: {e}\n{'!'*60}")
-                    logger.info(f"Stopping immediately. Last safe checkpoint: {country_iso} ({idx})")
-                    logger.info("👉 Resume later with: python etl.py --resume")
-                    
-                    # Save metrics and exit loops
-                    self.save_metrics()
-                    return  # Exit the entire pipeline immediately
+                    except QuotaExceededError as e:
+                        # KEY ROTATION ATTEMPT
+                        if self.rotate_key():
+                            # Key rotated successfully, continue while loop to retry same country
+                            continue
+                        
+                        # If no more keys:
+                        logger.critical(f"\n{'!'*60}\n🛑 QUOTA EXCEEDED (All Keys Exhausted): {e}\n{'!'*60}")
+                        logger.info(f"Stopping immediately. Last safe checkpoint: {country_iso} ({idx})")
+                        logger.info("👉 Resume later with: python etl.py --resume")
+                        
+                        # Save metrics and exit loops
+                        self.save_metrics()
+                        return  # Exit the entire pipeline immediately
 
             
             # Reset start index for subsequent periods
