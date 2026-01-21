@@ -67,6 +67,11 @@ def setup_logging(log_level=logging.INFO):
 logger = setup_logging()
 
 
+class QuotaExceededError(Exception):
+    """Raised when API returns 403 Quota Exceeded."""
+    pass
+
+
 # --- Pydantic Data Validation Schema ---
 class TradeDataSchema(BaseModel):
     period: datetime.date
@@ -354,6 +359,18 @@ class TradeGapETL:
                                   f"in {total_delay:.1f}s (backoff: {delay}s + jitter: {jitter:.1f}s)...")
                     time.sleep(total_delay)
                     continue
+                
+                elif response.status_code == 403:
+                    # Comtrade specific: 403 means Quota Exceeded (usually)
+                    # Example msg: "Out of call volume quota. Quota will be replenished in 02:57:36."
+                    err_msg = response.text
+                    if "quota" in err_msg.lower():
+                        logger.critical(f"  > 🛑 API QUOTA EXCEEDED: {err_msg}")
+                        raise QuotaExceededError("API Quota limit reached. Stopping pipeline safely.")
+                    
+                    logger.error(f"  > API Forbidden (403): {err_msg}")
+                    self.metrics["api_errors"] += 1
+                    return None
                     
                 else:
                     logger.error(f"  > API Error {response.status_code}: {response.text[:200]}")
@@ -664,54 +681,65 @@ class TradeGapETL:
                 country_start_time = time.time()
                 logger.info(f"[{current_period}] [{idx + 1}/{total_countries}] Processing {country_iso}...")
 
-                # Fetch data with retry
-                data_direct = self.fetch_data_with_retry(
-                    reporter=country_code,
-                    partner=self.target_partner_m49,
-                    period=current_period
-                )
-                
-                db_time = 0.0
-                records = 0
-                
-                if data_direct is not None:
-                    # Success (either data or empty list)
-                    df_direct = self.clean_and_validate_data(data_direct)
-                    records = len(df_direct)
+                try:
+                    # Fetch data with retry
+                    data_direct = self.fetch_data_with_retry(
+                        reporter=country_code,
+                        partner=self.target_partner_m49,
+                        period=current_period
+                    )
                     
-                    if not df_direct.empty:
-                        db_time = self.load_to_db_idempotent(
-                            df_direct,
-                            reporter_iso=country_iso,
-                            partner_iso=target_partner_iso,
-                            period_year=current_period
-                        )
-                        self.metrics["countries_with_data"] += 1
-                        logger.info(f"  > Saved {records} records.")
+                    db_time = 0.0
+                    records = 0
+                    
+                    if data_direct is not None:
+                        # Success (either data or empty list)
+                        df_direct = self.clean_and_validate_data(data_direct)
+                        records = len(df_direct)
+                        
+                        if not df_direct.empty:
+                            db_time = self.load_to_db_idempotent(
+                                df_direct,
+                                reporter_iso=country_iso,
+                                partner_iso=target_partner_iso,
+                                period_year=current_period
+                            )
+                            self.metrics["countries_with_data"] += 1
+                            logger.info(f"  > Saved {records} records.")
+                        else:
+                            # Success but no data found
+                            self.no_data_countries[current_period].append(country_iso)
+                            self.metrics["countries_no_data"] += 1
+                            logger.info(f"  > No trade data found for {country_iso}.")
                     else:
-                        # Success but no data found
-                        self.no_data_countries[current_period].append(country_iso)
-                        self.metrics["countries_no_data"] += 1
-                        logger.info(f"  > No trade data found for {country_iso}.")
-                else:
-                    # Improvement #1: Handle API Errors correctly
-                    # Do NOT add to no_data_countries if API failed
-                    logger.error(f"  > SKIPPING {country_iso} due to API Error (not marking as 'no data').")
-                    self.metrics["api_errors"] += 1
-                
-                # Record per-country metrics
-                country_elapsed = time.time() - country_start_time
-                self.metrics["countries_processed"] += 1
-                self.metrics["per_country"].append({
-                    "period": current_period,
-                    "country_iso": country_iso,
-                    "records": records,
-                    "total_time_sec": round(country_elapsed, 2),
-                    "db_time_sec": round(db_time, 2)
-                })
-                
-                # Save checkpoint after each country
-                self.save_checkpoint(current_period, idx, country_iso)
+                        # Improvement #1: Handle API Errors correctly
+                        # Do NOT add to no_data_countries if API failed
+                        logger.error(f"  > SKIPPING {country_iso} due to API Error (not marking as 'no data').")
+                        self.metrics["api_errors"] += 1
+                    
+                    # Record per-country metrics
+                    country_elapsed = time.time() - country_start_time
+                    self.metrics["countries_processed"] += 1
+                    self.metrics["per_country"].append({
+                        "period": current_period,
+                        "country_iso": country_iso,
+                        "records": records,
+                        "total_time_sec": round(country_elapsed, 2),
+                        "db_time_sec": round(db_time, 2)
+                    })
+                    
+                    # Save checkpoint after each country (ONLY if successful)
+                    self.save_checkpoint(current_period, idx, country_iso)
+
+                except QuotaExceededError as e:
+                    logger.critical(f"\n{'!'*60}\n🛑 QUOTA EXCEEDED: {e}\n{'!'*60}")
+                    logger.info(f"Stopping immediately. Last safe checkpoint: {country_iso} ({idx})")
+                    logger.info("👉 Resume later with: python etl.py --resume")
+                    
+                    # Save metrics and exit loops
+                    self.save_metrics()
+                    return  # Exit the entire pipeline immediately
+
             
             # Reset start index for subsequent periods
             start_country_idx = 0
