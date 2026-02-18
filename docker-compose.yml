@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    container_name: trade_gap_db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tradegap}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tradegap_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-trade_db}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-tradegap}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ETL Pipeline
+  etl:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: trade_gap_etl
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-tradegap}:${POSTGRES_PASSWORD:-tradegap_secret}@db:5432/${POSTGRES_DB:-trade_db}
+      COMTRADE_API_KEY: ${COMTRADE_API_KEY}
+    volumes:
+      - ./analizciktilari:/app/analizciktilari
+      - ./logs:/app/logs
+    command: python etl.py
+
+  # Analysis Runner
+  analysis:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: trade_gap_analysis
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-tradegap}:${POSTGRES_PASSWORD:-tradegap_secret}@db:5432/${POSTGRES_DB:-trade_db}
+    volumes:
+      - ./analizciktilari:/app/analizciktilari
+    command: python analysis.py
+    profiles:
+      - analysis
+
+  # Visualization Runner
+  visualize:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: trade_gap_viz
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-tradegap}:${POSTGRES_PASSWORD:-tradegap_secret}@db:5432/${POSTGRES_DB:-trade_db}
+    volumes:
+      - ./analizciktilari:/app/analizciktilari
+    command: python visualize.py
+    profiles:
+      - viz
+
+volumes:
+  postgres_data:

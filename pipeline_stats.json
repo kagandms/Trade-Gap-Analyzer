@@ -1,0 +1,6400 @@
+{
+  "start_time": "2026-01-21T13:04:38.429270Z",
+  "end_time": "2026-01-21T14:04:03.248869Z",
+  "total_records_inserted": 558780,
+  "total_api_calls": 984,
+  "total_api_time_sec": 1235.511183977127,
+  "total_db_time_sec": 177.85835146903992,
+  "countries_processed": 912,
+  "countries_with_data": 581,
+  "countries_no_data": 331,
+  "api_errors": 0,
+  "rate_limits_hit": 58,
+  "per_country": [
+    {
+      "period": "2021",
+      "country_iso": "CHN",
+      "records": 5677,
+      "total_time_sec": 6.71,
+      "db_time_sec": 2.2
+    },
+    {
+      "period": "2021",
+      "country_iso": "TUR",
+      "records": 68958,
+      "total_time_sec": 25.39,
+      "db_time_sec": 0.98
+    },
+    {
+      "period": "2021",
+      "country_iso": "IND",
+      "records": 0,
+      "total_time_sec": 1.61,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "DEU",
+      "records": 0,
+      "total_time_sec": 51.18,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "ITA",
+      "records": 4527,
+      "total_time_sec": 3.96,
+      "db_time_sec": 0.8
+    },
+    {
+      "period": "2021",
+      "country_iso": "NLD",
+      "records": 4822,
+      "total_time_sec": 3.5,
+      "db_time_sec": 0.84
+    },
+    {
+      "period": "2021",
+      "country_iso": "FRA",
+      "records": 0,
+      "total_time_sec": 1.58,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "BLR",
+      "records": 11569,
+      "total_time_sec": 5.16,
+      "db_time_sec": 1.11
+    },
+    {
+      "period": "2021",
+      "country_iso": "KAZ",
+      "records": 19049,
+      "total_time_sec": 7.87,
+      "db_time_sec": 1.11
+    },
+    {
+      "period": "2021",
+      "country_iso": "ARM",
+      "records": 24317,
+      "total_time_sec": 8.48,
+      "db_time_sec": 0.81
+    },
+    {
+      "period": "2021",
+      "country_iso": "KGZ",
+      "records": 7938,
+      "total_time_sec": 3.77,
+      "db_time_sec": 0.6
+    },
+    {
+      "period": "2021",
+      "country_iso": "UZB",
+      "records": 3820,
+      "total_time_sec": 3.92,
+      "db_time_sec": 0.62
+    },
+    {
+      "period": "2021",
+      "country_iso": "ARE",
+      "records": 2890,
+      "total_time_sec": 16.7,
+      "db_time_sec": 0.53
+    },
+    {
+      "period": "2021",
+      "country_iso": "SAU",
+      "records": 774,
+      "total_time_sec": 2.41,
+      "db_time_sec": 0.26
+    },
+    {
+      "period": "2021",
+      "country_iso": "BRA",
+      "records": 3149,
+      "total_time_sec": 3.58,
+      "db_time_sec": 0.34
+    },
+    {
+      "period": "2021",
+      "country_iso": "EGY",
+      "records": 1032,
+      "total_time_sec": 2.44,
+      "db_time_sec": 0.3
+    },
+    {
+      "period": "2021",
+      "country_iso": "USA",
+      "records": 0,
+      "total_time_sec": 1.59,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "JPN",
+      "records": 2224,
+      "total_time_sec": 3.38,
+      "db_time_sec": 0.47
+    },
+    {
+      "period": "2021",
+      "country_iso": "KOR",
+      "records": 3747,
+      "total_time_sec": 4.35,
+      "db_time_sec": 0.63
+    },
+    {
+      "period": "2021",
+      "country_iso": "AFG",
+      "records": 0,
+      "total_time_sec": 2.13,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "ALB",
+      "records": 312,
+      "total_time_sec": 3.14,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2021",
+      "country_iso": "DZA",
+      "records": 0,
+      "total_time_sec": 2.07,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "AND",
+      "records": 133,
+      "total_time_sec": 2.68,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2021",
+      "country_iso": "AGO",
+      "records": 853,
+      "total_time_sec": 2.91,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2021",
+      "country_iso": "ATG",
+      "records": 24,
+      "total_time_sec": 2.01,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2021",
+      "country_iso": "AZE",
+      "records": 25138,
+      "total_time_sec": 6.88,
+      "db_time_sec": 0.58
+    },
+    {
+      "period": "2021",
+      "country_iso": "ARG",
+      "records": 855,
+      "total_time_sec": 2.28,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2021",
+      "country_iso": "AUS",
+      "records": 2109,
+      "total_time_sec": 3.49,
+      "db_time_sec": 0.28
+    },
+    {
+      "period": "2021",
+      "country_iso": "AUT",
+      "records": 4006,
+      "total_time_sec": 4.75,
+      "db_time_sec": 0.69
+    },
+    {
+      "period": "2021",
+      "country_iso": "BHS",
+      "records": 14,
+      "total_time_sec": 2.57,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2021",
+      "country_iso": "BHR",
+      "records": 316,
+      "total_time_sec": 3.0,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2021",
+      "country_iso": "BGD",
+      "records": 0,
+      "total_time_sec": 1.98,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "BRB",
+      "records": 9,
+      "total_time_sec": 2.65,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2021",
+      "country_iso": "BEL",
+      "records": 3826,
+      "total_time_sec": 3.17,
+      "db_time_sec": 0.69
+    },
+    {
+      "period": "2021",
+      "country_iso": "BMU",
+      "records": 10,
+      "total_time_sec": 2.16,
+      "db_time_sec": 0.17
+    },
+    {
+      "period": "2021",
+      "country_iso": "BTN",
+      "records": 0,
+      "total_time_sec": 15.98,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "BOL",
+      "records": 830,
+      "total_time_sec": 2.76,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2021",
+      "country_iso": "BIH",
+      "records": 8408,
+      "total_time_sec": 5.6,
+      "db_time_sec": 0.27
+    },
+    {
+      "period": "2021",
+      "country_iso": "BWA",
+      "records": 96,
+      "total_time_sec": 2.01,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2021",
+      "country_iso": "BLZ",
+      "records": 42,
+      "total_time_sec": 2.05,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2021",
+      "country_iso": "SLB",
+      "records": 0,
+      "total_time_sec": 1.55,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "VGB",
+      "records": 0,
+      "total_time_sec": 1.53,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "BRN",
+      "records": 20,
+      "total_time_sec": 2.11,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2021",
+      "country_iso": "BGR",
+      "records": 9652,
+      "total_time_sec": 4.09,
+      "db_time_sec": 0.46
+    },
+    {
+      "period": "2021",
+      "country_iso": "MMR",
+      "records": 732,
+      "total_time_sec": 2.17,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2021",
+      "country_iso": "BDI",
+      "records": 28,
+      "total_time_sec": 1.95,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2021",
+      "country_iso": "KHM",
+      "records": 604,
+      "total_time_sec": 2.29,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2021",
+      "country_iso": "CMR",
+      "records": 206,
+      "total_time_sec": 2.29,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2021",
+      "country_iso": "CAN",
+      "records": 15334,
+      "total_time_sec": 9.47,
+      "db_time_sec": 0.55
+    },
+    {
+      "period": "2021",
+      "country_iso": "CPV",
+      "records": 8,
+      "total_time_sec": 2.12,
+      "db_time_sec": 0.17
+    },
+    {
+      "period": "2021",
+      "country_iso": "CYM",
+      "records": 20,
+      "total_time_sec": 2.15,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2021",
+      "country_iso": "CAF",
+      "records": 18,
+      "total_time_sec": 2.13,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2021",
+      "country_iso": "LKA",
+      "records": 500,
+      "total_time_sec": 2.14,
+      "db_time_sec": 0.25
+    },
+    {
+      "period": "2021",
+      "country_iso": "TCD",
+      "records": 0,
+      "total_time_sec": 1.57,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "CHL",
+      "records": 643,
+      "total_time_sec": 2.22,
+      "db_time_sec": 0.25
+    },
+    {
+      "period": "2021",
+      "country_iso": "COL",
+      "records": 6283,
+      "total_time_sec": 16.7,
+      "db_time_sec": 0.25
+    },
+    {
+      "period": "2021",
+      "country_iso": "COM",
+      "records": 2,
+      "total_time_sec": 2.26,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2021",
+      "country_iso": "COG",
+      "records": 50,
+      "total_time_sec": 2.53,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2021",
+      "country_iso": "COD",
+      "records": 86,
+      "total_time_sec": 2.36,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2021",
+      "country_iso": "COK",
+      "records": 0,
+      "total_time_sec": 1.73,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "CRI",
+      "records": 305,
+      "total_time_sec": 2.65,
+      "db_time_sec": 0.23
+    },
+    {
+      "period": "2021",
+      "country_iso": "HRV",
+      "records": 1067,
+      "total_time_sec": 2.33,
+      "db_time_sec": 0.31
+    },
+    {
+      "period": "2021",
+      "country_iso": "CUB",
+      "records": 527,
+      "total_time_sec": 2.53,
+      "db_time_sec": 0.25
+    },
+    {
+      "period": "2021",
+      "country_iso": "CYP",
+      "records": 8976,
+      "total_time_sec": 5.52,
+      "db_time_sec": 0.28
+    },
+    {
+      "period": "2021",
+      "country_iso": "CZE",
+      "records": 19136,
+      "total_time_sec": 11.2,
+      "db_time_sec": 0.77
+    },
+    {
+      "period": "2021",
+      "country_iso": "BEN",
+      "records": 156,
+      "total_time_sec": 2.78,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2021",
+      "country_iso": "DNK",
+      "records": 2556,
+      "total_time_sec": 2.85,
+      "db_time_sec": 0.5
+    },
+    {
+      "period": "2021",
+      "country_iso": "DMA",
+      "records": 2,
+      "total_time_sec": 2.1,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2021",
+      "country_iso": "DOM",
+      "records": 2291,
+      "total_time_sec": 2.88,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2021",
+      "country_iso": "ECU",
+      "records": 4712,
+      "total_time_sec": 4.23,
+      "db_time_sec": 0.24
+    },
+    {
+      "period": "2021",
+      "country_iso": "SLV",
+      "records": 119,
+      "total_time_sec": 2.3,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2021",
+      "country_iso": "GNQ",
+      "records": 0,
+      "total_time_sec": 1.58,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "ETH",
+      "records": 140,
+      "total_time_sec": 2.32,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2021",
+      "country_iso": "ERI",
+      "records": 0,
+      "total_time_sec": 1.56,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "EST",
+      "records": 65716,
+      "total_time_sec": 16.96,
+      "db_time_sec": 0.89
+    },
+    {
+      "period": "2021",
+      "country_iso": "FRO",
+      "records": 0,
+      "total_time_sec": 1.62,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "FLK",
+      "records": 0,
+      "total_time_sec": 1.51,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "FJI",
+      "records": 2,
+      "total_time_sec": 3.04,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2021",
+      "country_iso": "FIN",
+      "records": 9562,
+      "total_time_sec": 4.98,
+      "db_time_sec": 0.8
+    },
+    {
+      "period": "2021",
+      "country_iso": "GUF",
+      "records": 0,
+      "total_time_sec": 1.56,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "PYF",
+      "records": 161,
+      "total_time_sec": 2.16,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2021",
+      "country_iso": "DJI",
+      "records": 18,
+      "total_time_sec": 2.36,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2021",
+      "country_iso": "GAB",
+      "records": 125,
+      "total_time_sec": 2.32,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2021",
+      "country_iso": "GEO",
+      "records": 6627,
+      "total_time_sec": 3.62,
+      "db_time_sec": 0.58
+    },
+    {
+      "period": "2021",
+      "country_iso": "GMB",
+      "records": 9,
+      "total_time_sec": 2.14,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2021",
+      "country_iso": "PSE",
+      "records": 122,
+      "total_time_sec": 2.23,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2021",
+      "country_iso": "GHA",
+      "records": 1243,
+      "total_time_sec": 2.22,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2021",
+      "country_iso": "GIB",
+      "records": 0,
+      "total_time_sec": 1.62,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "KIR",
+      "records": 23,
+      "total_time_sec": 2.18,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2021",
+      "country_iso": "GRC",
+      "records": 2620,
+      "total_time_sec": 2.73,
+      "db_time_sec": 0.31
+    },
+    {
+      "period": "2021",
+      "country_iso": "GRL",
+      "records": 0,
+      "total_time_sec": 1.62,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "GRD",
+      "records": 4,
+      "total_time_sec": 1.94,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2021",
+      "country_iso": "GLP",
+      "records": 0,
+      "total_time_sec": 3.12,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "GUM",
+      "records": 0,
+      "total_time_sec": 2.48,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "GTM",
+      "records": 233,
+      "total_time_sec": 3.77,
+      "db_time_sec": 0.23
+    },
+    {
+      "period": "2021",
+      "country_iso": "GIN",
+      "records": 0,
+      "total_time_sec": 15.75,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "GUY",
+      "records": 196,
+      "total_time_sec": 2.03,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2021",
+      "country_iso": "HTI",
+      "records": 0,
+      "total_time_sec": 1.52,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "VAT",
+      "records": 0,
+      "total_time_sec": 2.18,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "HND",
+      "records": 158,
+      "total_time_sec": 14.85,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2021",
+      "country_iso": "HKG",
+      "records": 1200,
+      "total_time_sec": 2.29,
+      "db_time_sec": 0.32
+    },
+    {
+      "period": "2021",
+      "country_iso": "HUN",
+      "records": 12496,
+      "total_time_sec": 5.63,
+      "db_time_sec": 0.52
+    },
+    {
+      "period": "2021",
+      "country_iso": "ISL",
+      "records": 511,
+      "total_time_sec": 2.32,
+      "db_time_sec": 0.24
+    },
+    {
+      "period": "2021",
+      "country_iso": "IDN",
+      "records": 3054,
+      "total_time_sec": 2.75,
+      "db_time_sec": 0.34
+    },
+    {
+      "period": "2021",
+      "country_iso": "IRN",
+      "records": 681,
+      "total_time_sec": 3.11,
+      "db_time_sec": 0.26
+    },
+    {
+      "period": "2021",
+      "country_iso": "IRQ",
+      "records": 0,
+      "total_time_sec": 1.81,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "IRL",
+      "records": 1994,
+      "total_time_sec": 2.57,
+      "db_time_sec": 0.4
+    },
+    {
+      "period": "2021",
+      "country_iso": "ISR",
+      "records": 1594,
+      "total_time_sec": 2.37,
+      "db_time_sec": 0.35
+    },
+    {
+      "period": "2021",
+      "country_iso": "CIV",
+      "records": 279,
+      "total_time_sec": 2.3,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2021",
+      "country_iso": "JAM",
+      "records": 26,
+      "total_time_sec": 2.15,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2021",
+      "country_iso": "JOR",
+      "records": 243,
+      "total_time_sec": 2.2,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2021",
+      "country_iso": "KEN",
+      "records": 315,
+      "total_time_sec": 2.18,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2021",
+      "country_iso": "PRK",
+      "records": 0,
+      "total_time_sec": 1.55,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "KWT",
+      "records": 505,
+      "total_time_sec": 2.18,
+      "db_time_sec": 0.25
+    },
+    {
+      "period": "2021",
+      "country_iso": "LAO",
+      "records": 65,
+      "total_time_sec": 2.24,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2021",
+      "country_iso": "LBN",
+      "records": 297,
+      "total_time_sec": 2.75,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2021",
+      "country_iso": "LSO",
+      "records": 16,
+      "total_time_sec": 1.85,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2021",
+      "country_iso": "LVA",
+      "records": 21502,
+      "total_time_sec": 9.78,
+      "db_time_sec": 0.79
+    },
+    {
+      "period": "2021",
+      "country_iso": "LBR",
+      "records": 115,
+      "total_time_sec": 2.33,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2021",
+      "country_iso": "LBY",
+      "records": 0,
+      "total_time_sec": 17.8,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "LIE",
+      "records": 0,
+      "total_time_sec": 1.6,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "LTU",
+      "records": 5844,
+      "total_time_sec": 4.99,
+      "db_time_sec": 0.92
+    },
+    {
+      "period": "2021",
+      "country_iso": "LUX",
+      "records": 9345,
+      "total_time_sec": 3.6,
+      "db_time_sec": 0.29
+    },
+    {
+      "period": "2021",
+      "country_iso": "MAC",
+      "records": 211,
+      "total_time_sec": 3.06,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2021",
+      "country_iso": "MDG",
+      "records": 417,
+      "total_time_sec": 2.31,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2021",
+      "country_iso": "MWI",
+      "records": 64,
+      "total_time_sec": 2.13,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2021",
+      "country_iso": "MYS",
+      "records": 2028,
+      "total_time_sec": 2.42,
+      "db_time_sec": 0.28
+    },
+    {
+      "period": "2021",
+      "country_iso": "MDV",
+      "records": 840,
+      "total_time_sec": 2.17,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2021",
+      "country_iso": "MLI",
+      "records": 74,
+      "total_time_sec": 2.28,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2021",
+      "country_iso": "MLT",
+      "records": 1783,
+      "total_time_sec": 2.55,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2021",
+      "country_iso": "MTQ",
+      "records": 0,
+      "total_time_sec": 1.54,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "MRT",
+      "records": 28,
+      "total_time_sec": 2.35,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2021",
+      "country_iso": "MUS",
+      "records": 485,
+      "total_time_sec": 2.12,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2021",
+      "country_iso": "MEX",
+      "records": 296,
+      "total_time_sec": 2.0,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2021",
+      "country_iso": "MCO",
+      "records": 0,
+      "total_time_sec": 1.73,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "MNG",
+      "records": 5512,
+      "total_time_sec": 3.84,
+      "db_time_sec": 0.46
+    },
+    {
+      "period": "2021",
+      "country_iso": "MDA",
+      "records": 12892,
+      "total_time_sec": 6.15,
+      "db_time_sec": 0.52
+    },
+    {
+      "period": "2021",
+      "country_iso": "MNE",
+      "records": 5632,
+      "total_time_sec": 3.06,
+      "db_time_sec": 0.25
+    },
+    {
+      "period": "2021",
+      "country_iso": "MSR",
+      "records": 0,
+      "total_time_sec": 1.9,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "MAR",
+      "records": 610,
+      "total_time_sec": 19.8,
+      "db_time_sec": 0.88
+    },
+    {
+      "period": "2021",
+      "country_iso": "MOZ",
+      "records": 1366,
+      "total_time_sec": 2.21,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2021",
+      "country_iso": "OMN",
+      "records": 212,
+      "total_time_sec": 2.5,
+      "db_time_sec": 0.24
+    },
+    {
+      "period": "2021",
+      "country_iso": "NAM",
+      "records": 700,
+      "total_time_sec": 3.43,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2021",
+      "country_iso": "NRU",
+      "records": 0,
+      "total_time_sec": 1.57,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "NPL",
+      "records": 150,
+      "total_time_sec": 2.32,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2021",
+      "country_iso": "CUW",
+      "records": 0,
+      "total_time_sec": 3.69,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "ABW",
+      "records": 0,
+      "total_time_sec": 3.07,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "SXM",
+      "records": 0,
+      "total_time_sec": 1.84,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "NCL",
+      "records": 0,
+      "total_time_sec": 2.05,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "VUT",
+      "records": 0,
+      "total_time_sec": 3.78,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "NZL",
+      "records": 746,
+      "total_time_sec": 3.84,
+      "db_time_sec": 0.34
+    },
+    {
+      "period": "2021",
+      "country_iso": "NIC",
+      "records": 285,
+      "total_time_sec": 5.85,
+      "db_time_sec": 0.23
+    },
+    {
+      "period": "2021",
+      "country_iso": "NER",
+      "records": 42,
+      "total_time_sec": 3.3,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2021",
+      "country_iso": "NGA",
+      "records": 491,
+      "total_time_sec": 3.18,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2021",
+      "country_iso": "NIU",
+      "records": 0,
+      "total_time_sec": 2.56,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "NFK",
+      "records": 0,
+      "total_time_sec": 1.74,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "NOR",
+      "records": 0,
+      "total_time_sec": 1.94,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "MNP",
+      "records": 0,
+      "total_time_sec": 2.29,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "FSM",
+      "records": 0,
+      "total_time_sec": 1.75,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "MHL",
+      "records": 0,
+      "total_time_sec": 17.4,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "PLW",
+      "records": 0,
+      "total_time_sec": 2.28,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "PAK",
+      "records": 457,
+      "total_time_sec": 2.3,
+      "db_time_sec": 0.25
+    },
+    {
+      "period": "2021",
+      "country_iso": "PAN",
+      "records": 121,
+      "total_time_sec": 3.32,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2021",
+      "country_iso": "PNG",
+      "records": 21,
+      "total_time_sec": 2.17,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2021",
+      "country_iso": "PRY",
+      "records": 269,
+      "total_time_sec": 3.16,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2021",
+      "country_iso": "PER",
+      "records": 673,
+      "total_time_sec": 2.54,
+      "db_time_sec": 0.28
+    },
+    {
+      "period": "2021",
+      "country_iso": "PHL",
+      "records": 471,
+      "total_time_sec": 2.31,
+      "db_time_sec": 0.25
+    },
+    {
+      "period": "2021",
+      "country_iso": "PCN",
+      "records": 0,
+      "total_time_sec": 1.58,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "POL",
+      "records": 5681,
+      "total_time_sec": 4.89,
+      "db_time_sec": 1.15
+    },
+    {
+      "period": "2021",
+      "country_iso": "PRT",
+      "records": 16914,
+      "total_time_sec": 6.09,
+      "db_time_sec": 0.39
+    },
+    {
+      "period": "2021",
+      "country_iso": "GNB",
+      "records": 0,
+      "total_time_sec": 1.99,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "TLS",
+      "records": 24,
+      "total_time_sec": 3.09,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2021",
+      "country_iso": "PRI",
+      "records": 0,
+      "total_time_sec": 1.56,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "QAT",
+      "records": 150,
+      "total_time_sec": 2.26,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2021",
+      "country_iso": "ROU",
+      "records": 10081,
+      "total_time_sec": 6.54,
+      "db_time_sec": 0.51
+    },
+    {
+      "period": "2021",
+      "country_iso": "RWA",
+      "records": 55,
+      "total_time_sec": 2.6,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2021",
+      "country_iso": "SHN",
+      "records": 0,
+      "total_time_sec": 1.57,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "KNA",
+      "records": 0,
+      "total_time_sec": 1.62,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "LCA",
+      "records": 0,
+      "total_time_sec": 1.57,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "MAF",
+      "records": 0,
+      "total_time_sec": 17.77,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "SPM",
+      "records": 0,
+      "total_time_sec": 1.73,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "VCT",
+      "records": 8,
+      "total_time_sec": 2.3,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2021",
+      "country_iso": "SMR",
+      "records": 0,
+      "total_time_sec": 2.41,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "STP",
+      "records": 0,
+      "total_time_sec": 1.94,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "SEN",
+      "records": 363,
+      "total_time_sec": 2.06,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2021",
+      "country_iso": "SRB",
+      "records": 21000,
+      "total_time_sec": 7.62,
+      "db_time_sec": 0.53
+    },
+    {
+      "period": "2021",
+      "country_iso": "SYC",
+      "records": 339,
+      "total_time_sec": 2.22,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2021",
+      "country_iso": "SLE",
+      "records": 0,
+      "total_time_sec": 1.52,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "SGP",
+      "records": 1630,
+      "total_time_sec": 2.6,
+      "db_time_sec": 0.38
+    },
+    {
+      "period": "2021",
+      "country_iso": "SVK",
+      "records": 20553,
+      "total_time_sec": 7.22,
+      "db_time_sec": 0.52
+    },
+    {
+      "period": "2021",
+      "country_iso": "VNM",
+      "records": 1662,
+      "total_time_sec": 3.69,
+      "db_time_sec": 0.37
+    },
+    {
+      "period": "2021",
+      "country_iso": "SVN",
+      "records": 18254,
+      "total_time_sec": 6.34,
+      "db_time_sec": 0.5
+    },
+    {
+      "period": "2021",
+      "country_iso": "SOM",
+      "records": 0,
+      "total_time_sec": 1.58,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "ZAF",
+      "records": 5697,
+      "total_time_sec": 2.79,
+      "db_time_sec": 0.32
+    },
+    {
+      "period": "2021",
+      "country_iso": "ZWE",
+      "records": 86,
+      "total_time_sec": 2.87,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2021",
+      "country_iso": "ESP",
+      "records": 42553,
+      "total_time_sec": 10.8,
+      "db_time_sec": 0.75
+    },
+    {
+      "period": "2021",
+      "country_iso": "SSD",
+      "records": 0,
+      "total_time_sec": 1.97,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "SDN",
+      "records": 0,
+      "total_time_sec": 1.53,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "ESH",
+      "records": 0,
+      "total_time_sec": 2.11,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "SUR",
+      "records": 36,
+      "total_time_sec": 2.08,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2021",
+      "country_iso": "SJM",
+      "records": 0,
+      "total_time_sec": 1.62,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "SWZ",
+      "records": 24,
+      "total_time_sec": 2.1,
+      "db_time_sec": 0.17
+    },
+    {
+      "period": "2021",
+      "country_iso": "SWE",
+      "records": 11862,
+      "total_time_sec": 5.33,
+      "db_time_sec": 0.61
+    },
+    {
+      "period": "2021",
+      "country_iso": "CHE",
+      "records": 0,
+      "total_time_sec": 1.66,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "SYR",
+      "records": 0,
+      "total_time_sec": 2.77,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "TJK",
+      "records": 2241,
+      "total_time_sec": 3.98,
+      "db_time_sec": 0.47
+    },
+    {
+      "period": "2021",
+      "country_iso": "THA",
+      "records": 12090,
+      "total_time_sec": 7.69,
+      "db_time_sec": 0.42
+    },
+    {
+      "period": "2021",
+      "country_iso": "TGO",
+      "records": 111,
+      "total_time_sec": 2.56,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2021",
+      "country_iso": "TKL",
+      "records": 0,
+      "total_time_sec": 1.63,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "TON",
+      "records": 0,
+      "total_time_sec": 2.04,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "TTO",
+      "records": 146,
+      "total_time_sec": 2.26,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2021",
+      "country_iso": "TUN",
+      "records": 347,
+      "total_time_sec": 2.52,
+      "db_time_sec": 0.23
+    },
+    {
+      "period": "2021",
+      "country_iso": "TKM",
+      "records": 0,
+      "total_time_sec": 1.99,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "TCA",
+      "records": 0,
+      "total_time_sec": 1.83,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "TUV",
+      "records": 0,
+      "total_time_sec": 1.74,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "UGA",
+      "records": 164,
+      "total_time_sec": 2.68,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2021",
+      "country_iso": "UKR",
+      "records": 11310,
+      "total_time_sec": 18.89,
+      "db_time_sec": 0.77
+    },
+    {
+      "period": "2021",
+      "country_iso": "MKD",
+      "records": 1353,
+      "total_time_sec": 2.3,
+      "db_time_sec": 0.25
+    },
+    {
+      "period": "2021",
+      "country_iso": "GBR",
+      "records": 21179,
+      "total_time_sec": 6.77,
+      "db_time_sec": 0.63
+    },
+    {
+      "period": "2021",
+      "country_iso": "TZA",
+      "records": 213,
+      "total_time_sec": 2.26,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2021",
+      "country_iso": "VIR",
+      "records": 0,
+      "total_time_sec": 1.58,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "BFA",
+      "records": 74,
+      "total_time_sec": 2.28,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2021",
+      "country_iso": "URY",
+      "records": 916,
+      "total_time_sec": 2.33,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2021",
+      "country_iso": "VEN",
+      "records": 0,
+      "total_time_sec": 1.54,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "WLF",
+      "records": 0,
+      "total_time_sec": 1.52,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "WSM",
+      "records": 0,
+      "total_time_sec": 1.87,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "YEM",
+      "records": 0,
+      "total_time_sec": 1.57,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2021",
+      "country_iso": "ZMB",
+      "records": 596,
+      "total_time_sec": 3.4,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "CHN",
+      "records": 5993,
+      "total_time_sec": 4.55,
+      "db_time_sec": 0.92
+    },
+    {
+      "period": "2022",
+      "country_iso": "TUR",
+      "records": 80871,
+      "total_time_sec": 19.31,
+      "db_time_sec": 0.96
+    },
+    {
+      "period": "2022",
+      "country_iso": "IND",
+      "records": 0,
+      "total_time_sec": 2.06,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "DEU",
+      "records": 93711,
+      "total_time_sec": 23.01,
+      "db_time_sec": 1.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "ITA",
+      "records": 3913,
+      "total_time_sec": 3.42,
+      "db_time_sec": 0.69
+    },
+    {
+      "period": "2022",
+      "country_iso": "NLD",
+      "records": 3914,
+      "total_time_sec": 5.17,
+      "db_time_sec": 0.66
+    },
+    {
+      "period": "2022",
+      "country_iso": "FRA",
+      "records": 0,
+      "total_time_sec": 1.52,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "BLR",
+      "records": 0,
+      "total_time_sec": 2.44,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "KAZ",
+      "records": 20707,
+      "total_time_sec": 7.56,
+      "db_time_sec": 1.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "ARM",
+      "records": 36116,
+      "total_time_sec": 12.99,
+      "db_time_sec": 1.04
+    },
+    {
+      "period": "2022",
+      "country_iso": "KGZ",
+      "records": 8817,
+      "total_time_sec": 3.74,
+      "db_time_sec": 0.64
+    },
+    {
+      "period": "2022",
+      "country_iso": "UZB",
+      "records": 4341,
+      "total_time_sec": 3.35,
+      "db_time_sec": 0.73
+    },
+    {
+      "period": "2022",
+      "country_iso": "ARE",
+      "records": 2872,
+      "total_time_sec": 2.94,
+      "db_time_sec": 0.54
+    },
+    {
+      "period": "2022",
+      "country_iso": "SAU",
+      "records": 670,
+      "total_time_sec": 2.32,
+      "db_time_sec": 0.26
+    },
+    {
+      "period": "2022",
+      "country_iso": "BRA",
+      "records": 2887,
+      "total_time_sec": 2.59,
+      "db_time_sec": 0.31
+    },
+    {
+      "period": "2022",
+      "country_iso": "EGY",
+      "records": 990,
+      "total_time_sec": 2.61,
+      "db_time_sec": 0.29
+    },
+    {
+      "period": "2022",
+      "country_iso": "USA",
+      "records": 0,
+      "total_time_sec": 1.52,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "JPN",
+      "records": 1925,
+      "total_time_sec": 2.59,
+      "db_time_sec": 0.4
+    },
+    {
+      "period": "2022",
+      "country_iso": "KOR",
+      "records": 3345,
+      "total_time_sec": 3.0,
+      "db_time_sec": 0.6
+    },
+    {
+      "period": "2022",
+      "country_iso": "AFG",
+      "records": 0,
+      "total_time_sec": 1.55,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "ALB",
+      "records": 60,
+      "total_time_sec": 2.0,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2022",
+      "country_iso": "DZA",
+      "records": 0,
+      "total_time_sec": 1.59,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "AND",
+      "records": 59,
+      "total_time_sec": 2.23,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2022",
+      "country_iso": "AGO",
+      "records": 326,
+      "total_time_sec": 2.08,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2022",
+      "country_iso": "ATG",
+      "records": 4,
+      "total_time_sec": 2.18,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2022",
+      "country_iso": "AZE",
+      "records": 24278,
+      "total_time_sec": 9.48,
+      "db_time_sec": 0.56
+    },
+    {
+      "period": "2022",
+      "country_iso": "ARG",
+      "records": 938,
+      "total_time_sec": 3.39,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2022",
+      "country_iso": "AUS",
+      "records": 1312,
+      "total_time_sec": 3.03,
+      "db_time_sec": 0.25
+    },
+    {
+      "period": "2022",
+      "country_iso": "AUT",
+      "records": 3340,
+      "total_time_sec": 2.86,
+      "db_time_sec": 0.57
+    },
+    {
+      "period": "2022",
+      "country_iso": "BHS",
+      "records": 4,
+      "total_time_sec": 2.32,
+      "db_time_sec": 0.17
+    },
+    {
+      "period": "2022",
+      "country_iso": "BHR",
+      "records": 284,
+      "total_time_sec": 16.22,
+      "db_time_sec": 0.23
+    },
+    {
+      "period": "2022",
+      "country_iso": "BGD",
+      "records": 0,
+      "total_time_sec": 1.59,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "BRB",
+      "records": 13,
+      "total_time_sec": 2.17,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2022",
+      "country_iso": "BEL",
+      "records": 2927,
+      "total_time_sec": 3.05,
+      "db_time_sec": 0.54
+    },
+    {
+      "period": "2022",
+      "country_iso": "BMU",
+      "records": 7,
+      "total_time_sec": 2.07,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2022",
+      "country_iso": "BTN",
+      "records": 4,
+      "total_time_sec": 2.12,
+      "db_time_sec": 0.17
+    },
+    {
+      "period": "2022",
+      "country_iso": "BOL",
+      "records": 715,
+      "total_time_sec": 3.06,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2022",
+      "country_iso": "BIH",
+      "records": 7104,
+      "total_time_sec": 3.51,
+      "db_time_sec": 0.28
+    },
+    {
+      "period": "2022",
+      "country_iso": "BWA",
+      "records": 42,
+      "total_time_sec": 2.01,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2022",
+      "country_iso": "BLZ",
+      "records": 36,
+      "total_time_sec": 1.99,
+      "db_time_sec": 0.17
+    },
+    {
+      "period": "2022",
+      "country_iso": "SLB",
+      "records": 0,
+      "total_time_sec": 1.57,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "VGB",
+      "records": 0,
+      "total_time_sec": 1.6,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "BRN",
+      "records": 78,
+      "total_time_sec": 1.98,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2022",
+      "country_iso": "BGR",
+      "records": 9315,
+      "total_time_sec": 3.58,
+      "db_time_sec": 0.46
+    },
+    {
+      "period": "2022",
+      "country_iso": "MMR",
+      "records": 547,
+      "total_time_sec": 2.21,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "BDI",
+      "records": 110,
+      "total_time_sec": 2.42,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "KHM",
+      "records": 165,
+      "total_time_sec": 3.03,
+      "db_time_sec": 0.23
+    },
+    {
+      "period": "2022",
+      "country_iso": "CMR",
+      "records": 306,
+      "total_time_sec": 2.26,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2022",
+      "country_iso": "CAN",
+      "records": 9678,
+      "total_time_sec": 5.36,
+      "db_time_sec": 0.37
+    },
+    {
+      "period": "2022",
+      "country_iso": "CPV",
+      "records": 8,
+      "total_time_sec": 2.3,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2022",
+      "country_iso": "CYM",
+      "records": 12,
+      "total_time_sec": 16.17,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2022",
+      "country_iso": "CAF",
+      "records": 12,
+      "total_time_sec": 2.15,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2022",
+      "country_iso": "LKA",
+      "records": 291,
+      "total_time_sec": 2.18,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2022",
+      "country_iso": "TCD",
+      "records": 0,
+      "total_time_sec": 1.78,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "CHL",
+      "records": 409,
+      "total_time_sec": 2.14,
+      "db_time_sec": 0.23
+    },
+    {
+      "period": "2022",
+      "country_iso": "COL",
+      "records": 2636,
+      "total_time_sec": 2.45,
+      "db_time_sec": 0.23
+    },
+    {
+      "period": "2022",
+      "country_iso": "COM",
+      "records": 2,
+      "total_time_sec": 2.58,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2022",
+      "country_iso": "COG",
+      "records": 17,
+      "total_time_sec": 2.12,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2022",
+      "country_iso": "COD",
+      "records": 58,
+      "total_time_sec": 2.16,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "COK",
+      "records": 0,
+      "total_time_sec": 1.54,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "CRI",
+      "records": 150,
+      "total_time_sec": 1.96,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2022",
+      "country_iso": "HRV",
+      "records": 735,
+      "total_time_sec": 2.36,
+      "db_time_sec": 0.34
+    },
+    {
+      "period": "2022",
+      "country_iso": "CUB",
+      "records": 499,
+      "total_time_sec": 2.45,
+      "db_time_sec": 0.24
+    },
+    {
+      "period": "2022",
+      "country_iso": "CYP",
+      "records": 2963,
+      "total_time_sec": 2.69,
+      "db_time_sec": 0.27
+    },
+    {
+      "period": "2022",
+      "country_iso": "CZE",
+      "records": 16324,
+      "total_time_sec": 5.59,
+      "db_time_sec": 0.89
+    },
+    {
+      "period": "2022",
+      "country_iso": "BEN",
+      "records": 80,
+      "total_time_sec": 2.16,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "DNK",
+      "records": 1522,
+      "total_time_sec": 3.65,
+      "db_time_sec": 0.35
+    },
+    {
+      "period": "2022",
+      "country_iso": "DMA",
+      "records": 2,
+      "total_time_sec": 2.1,
+      "db_time_sec": 0.17
+    },
+    {
+      "period": "2022",
+      "country_iso": "DOM",
+      "records": 1352,
+      "total_time_sec": 2.38,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2022",
+      "country_iso": "ECU",
+      "records": 736,
+      "total_time_sec": 2.64,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2022",
+      "country_iso": "SLV",
+      "records": 100,
+      "total_time_sec": 18.77,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2022",
+      "country_iso": "GNQ",
+      "records": 0,
+      "total_time_sec": 2.19,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "ETH",
+      "records": 107,
+      "total_time_sec": 2.25,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2022",
+      "country_iso": "ERI",
+      "records": 0,
+      "total_time_sec": 1.51,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "EST",
+      "records": 53900,
+      "total_time_sec": 13.16,
+      "db_time_sec": 0.78
+    },
+    {
+      "period": "2022",
+      "country_iso": "FRO",
+      "records": 0,
+      "total_time_sec": 1.58,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "FLK",
+      "records": 0,
+      "total_time_sec": 1.54,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "FJI",
+      "records": 3,
+      "total_time_sec": 2.5,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2022",
+      "country_iso": "FIN",
+      "records": 8333,
+      "total_time_sec": 4.17,
+      "db_time_sec": 0.66
+    },
+    {
+      "period": "2022",
+      "country_iso": "GUF",
+      "records": 0,
+      "total_time_sec": 1.55,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "PYF",
+      "records": 93,
+      "total_time_sec": 2.31,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "DJI",
+      "records": 15,
+      "total_time_sec": 2.72,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2022",
+      "country_iso": "GAB",
+      "records": 121,
+      "total_time_sec": 2.2,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "GEO",
+      "records": 6349,
+      "total_time_sec": 3.27,
+      "db_time_sec": 0.54
+    },
+    {
+      "period": "2022",
+      "country_iso": "GMB",
+      "records": 8,
+      "total_time_sec": 2.22,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2022",
+      "country_iso": "PSE",
+      "records": 109,
+      "total_time_sec": 2.22,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2022",
+      "country_iso": "GHA",
+      "records": 733,
+      "total_time_sec": 2.35,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2022",
+      "country_iso": "GIB",
+      "records": 0,
+      "total_time_sec": 1.6,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "KIR",
+      "records": 0,
+      "total_time_sec": 1.61,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "GRC",
+      "records": 1815,
+      "total_time_sec": 2.64,
+      "db_time_sec": 0.26
+    },
+    {
+      "period": "2022",
+      "country_iso": "GRL",
+      "records": 0,
+      "total_time_sec": 16.36,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "GRD",
+      "records": 4,
+      "total_time_sec": 1.85,
+      "db_time_sec": 0.17
+    },
+    {
+      "period": "2022",
+      "country_iso": "GLP",
+      "records": 0,
+      "total_time_sec": 1.51,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "GUM",
+      "records": 0,
+      "total_time_sec": 1.52,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "GTM",
+      "records": 228,
+      "total_time_sec": 2.2,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2022",
+      "country_iso": "GIN",
+      "records": 0,
+      "total_time_sec": 13.45,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "GUY",
+      "records": 276,
+      "total_time_sec": 2.64,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2022",
+      "country_iso": "HTI",
+      "records": 0,
+      "total_time_sec": 1.53,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "VAT",
+      "records": 0,
+      "total_time_sec": 1.54,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "HND",
+      "records": 0,
+      "total_time_sec": 2.03,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "HKG",
+      "records": 955,
+      "total_time_sec": 2.25,
+      "db_time_sec": 0.29
+    },
+    {
+      "period": "2022",
+      "country_iso": "HUN",
+      "records": 9160,
+      "total_time_sec": 4.03,
+      "db_time_sec": 0.45
+    },
+    {
+      "period": "2022",
+      "country_iso": "ISL",
+      "records": 333,
+      "total_time_sec": 2.31,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2022",
+      "country_iso": "IDN",
+      "records": 2453,
+      "total_time_sec": 2.76,
+      "db_time_sec": 0.3
+    },
+    {
+      "period": "2022",
+      "country_iso": "IRN",
+      "records": 814,
+      "total_time_sec": 2.45,
+      "db_time_sec": 0.28
+    },
+    {
+      "period": "2022",
+      "country_iso": "IRQ",
+      "records": 0,
+      "total_time_sec": 1.63,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "IRL",
+      "records": 1558,
+      "total_time_sec": 2.47,
+      "db_time_sec": 0.34
+    },
+    {
+      "period": "2022",
+      "country_iso": "ISR",
+      "records": 1388,
+      "total_time_sec": 2.44,
+      "db_time_sec": 0.33
+    },
+    {
+      "period": "2022",
+      "country_iso": "CIV",
+      "records": 144,
+      "total_time_sec": 2.61,
+      "db_time_sec": 0.23
+    },
+    {
+      "period": "2022",
+      "country_iso": "JAM",
+      "records": 13,
+      "total_time_sec": 2.77,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "JOR",
+      "records": 196,
+      "total_time_sec": 15.13,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2022",
+      "country_iso": "KEN",
+      "records": 188,
+      "total_time_sec": 2.0,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2022",
+      "country_iso": "PRK",
+      "records": 0,
+      "total_time_sec": 1.56,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "KWT",
+      "records": 443,
+      "total_time_sec": 3.91,
+      "db_time_sec": 0.25
+    },
+    {
+      "period": "2022",
+      "country_iso": "LAO",
+      "records": 103,
+      "total_time_sec": 2.43,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "LBN",
+      "records": 302,
+      "total_time_sec": 14.06,
+      "db_time_sec": 0.23
+    },
+    {
+      "period": "2022",
+      "country_iso": "LSO",
+      "records": 1,
+      "total_time_sec": 2.71,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2022",
+      "country_iso": "LVA",
+      "records": 17577,
+      "total_time_sec": 5.93,
+      "db_time_sec": 0.65
+    },
+    {
+      "period": "2022",
+      "country_iso": "LBR",
+      "records": 89,
+      "total_time_sec": 2.19,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2022",
+      "country_iso": "LBY",
+      "records": 0,
+      "total_time_sec": 1.54,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "LIE",
+      "records": 0,
+      "total_time_sec": 2.36,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "LTU",
+      "records": 5140,
+      "total_time_sec": 5.18,
+      "db_time_sec": 0.84
+    },
+    {
+      "period": "2022",
+      "country_iso": "LUX",
+      "records": 6291,
+      "total_time_sec": 6.08,
+      "db_time_sec": 0.26
+    },
+    {
+      "period": "2022",
+      "country_iso": "MAC",
+      "records": 137,
+      "total_time_sec": 3.23,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "MDG",
+      "records": 314,
+      "total_time_sec": 2.35,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "MWI",
+      "records": 18,
+      "total_time_sec": 2.13,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "MYS",
+      "records": 1584,
+      "total_time_sec": 2.45,
+      "db_time_sec": 0.28
+    },
+    {
+      "period": "2022",
+      "country_iso": "MDV",
+      "records": 132,
+      "total_time_sec": 2.75,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2022",
+      "country_iso": "MLI",
+      "records": 73,
+      "total_time_sec": 2.94,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2022",
+      "country_iso": "MLT",
+      "records": 1746,
+      "total_time_sec": 5.28,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2022",
+      "country_iso": "MTQ",
+      "records": 0,
+      "total_time_sec": 1.57,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "MRT",
+      "records": 18,
+      "total_time_sec": 2.14,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2022",
+      "country_iso": "MUS",
+      "records": 466,
+      "total_time_sec": 2.17,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "MEX",
+      "records": 225,
+      "total_time_sec": 2.97,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2022",
+      "country_iso": "MCO",
+      "records": 0,
+      "total_time_sec": 1.55,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "MNG",
+      "records": 2354,
+      "total_time_sec": 4.27,
+      "db_time_sec": 0.53
+    },
+    {
+      "period": "2022",
+      "country_iso": "MDA",
+      "records": 10895,
+      "total_time_sec": 4.51,
+      "db_time_sec": 0.49
+    },
+    {
+      "period": "2022",
+      "country_iso": "MNE",
+      "records": 4288,
+      "total_time_sec": 2.58,
+      "db_time_sec": 0.23
+    },
+    {
+      "period": "2022",
+      "country_iso": "MSR",
+      "records": 0,
+      "total_time_sec": 1.85,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "MAR",
+      "records": 602,
+      "total_time_sec": 16.82,
+      "db_time_sec": 0.26
+    },
+    {
+      "period": "2022",
+      "country_iso": "MOZ",
+      "records": 246,
+      "total_time_sec": 1.99,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "OMN",
+      "records": 152,
+      "total_time_sec": 2.17,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2022",
+      "country_iso": "NAM",
+      "records": 487,
+      "total_time_sec": 2.06,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2022",
+      "country_iso": "NRU",
+      "records": 0,
+      "total_time_sec": 1.57,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "NPL",
+      "records": 74,
+      "total_time_sec": 2.2,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2022",
+      "country_iso": "CUW",
+      "records": 0,
+      "total_time_sec": 1.53,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "ABW",
+      "records": 0,
+      "total_time_sec": 2.36,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "SXM",
+      "records": 0,
+      "total_time_sec": 1.84,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "NCL",
+      "records": 0,
+      "total_time_sec": 2.26,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "VUT",
+      "records": 0,
+      "total_time_sec": 1.51,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "NZL",
+      "records": 635,
+      "total_time_sec": 15.42,
+      "db_time_sec": 0.26
+    },
+    {
+      "period": "2022",
+      "country_iso": "NIC",
+      "records": 189,
+      "total_time_sec": 2.23,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2022",
+      "country_iso": "NER",
+      "records": 25,
+      "total_time_sec": 2.09,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "NGA",
+      "records": 148,
+      "total_time_sec": 2.18,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "NIU",
+      "records": 0,
+      "total_time_sec": 1.57,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "NFK",
+      "records": 0,
+      "total_time_sec": 1.52,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "NOR",
+      "records": 0,
+      "total_time_sec": 2.14,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "MNP",
+      "records": 0,
+      "total_time_sec": 2.15,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "FSM",
+      "records": 0,
+      "total_time_sec": 2.55,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "MHL",
+      "records": 0,
+      "total_time_sec": 14.15,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "PLW",
+      "records": 0,
+      "total_time_sec": 1.54,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "PAK",
+      "records": 312,
+      "total_time_sec": 3.46,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2022",
+      "country_iso": "PAN",
+      "records": 89,
+      "total_time_sec": 2.27,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2022",
+      "country_iso": "PNG",
+      "records": 19,
+      "total_time_sec": 2.12,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2022",
+      "country_iso": "PRY",
+      "records": 115,
+      "total_time_sec": 2.15,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "PER",
+      "records": 462,
+      "total_time_sec": 2.27,
+      "db_time_sec": 0.24
+    },
+    {
+      "period": "2022",
+      "country_iso": "PHL",
+      "records": 331,
+      "total_time_sec": 2.33,
+      "db_time_sec": 0.23
+    },
+    {
+      "period": "2022",
+      "country_iso": "PCN",
+      "records": 0,
+      "total_time_sec": 1.53,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "POL",
+      "records": 5322,
+      "total_time_sec": 3.65,
+      "db_time_sec": 0.86
+    },
+    {
+      "period": "2022",
+      "country_iso": "PRT",
+      "records": 14110,
+      "total_time_sec": 5.32,
+      "db_time_sec": 0.37
+    },
+    {
+      "period": "2022",
+      "country_iso": "GNB",
+      "records": 0,
+      "total_time_sec": 17.11,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "TLS",
+      "records": 5,
+      "total_time_sec": 2.14,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2022",
+      "country_iso": "PRI",
+      "records": 0,
+      "total_time_sec": 2.33,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "QAT",
+      "records": 137,
+      "total_time_sec": 2.24,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "ROU",
+      "records": 6669,
+      "total_time_sec": 4.43,
+      "db_time_sec": 0.38
+    },
+    {
+      "period": "2022",
+      "country_iso": "RWA",
+      "records": 42,
+      "total_time_sec": 2.17,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "SHN",
+      "records": 0,
+      "total_time_sec": 1.57,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "KNA",
+      "records": 0,
+      "total_time_sec": 1.54,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "LCA",
+      "records": 0,
+      "total_time_sec": 2.16,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "MAF",
+      "records": 0,
+      "total_time_sec": 1.85,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "SPM",
+      "records": 0,
+      "total_time_sec": 2.28,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "VCT",
+      "records": 6,
+      "total_time_sec": 2.46,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2022",
+      "country_iso": "SMR",
+      "records": 0,
+      "total_time_sec": 1.59,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "STP",
+      "records": 0,
+      "total_time_sec": 1.86,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "SEN",
+      "records": 116,
+      "total_time_sec": 2.31,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2022",
+      "country_iso": "SRB",
+      "records": 22712,
+      "total_time_sec": 6.53,
+      "db_time_sec": 0.58
+    },
+    {
+      "period": "2022",
+      "country_iso": "SYC",
+      "records": 436,
+      "total_time_sec": 2.3,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2022",
+      "country_iso": "SLE",
+      "records": 0,
+      "total_time_sec": 1.51,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "SGP",
+      "records": 1152,
+      "total_time_sec": 2.45,
+      "db_time_sec": 0.32
+    },
+    {
+      "period": "2022",
+      "country_iso": "SVK",
+      "records": 17626,
+      "total_time_sec": 8.18,
+      "db_time_sec": 0.42
+    },
+    {
+      "period": "2022",
+      "country_iso": "VNM",
+      "records": 3444,
+      "total_time_sec": 18.85,
+      "db_time_sec": 0.34
+    },
+    {
+      "period": "2022",
+      "country_iso": "SVN",
+      "records": 13633,
+      "total_time_sec": 4.88,
+      "db_time_sec": 0.39
+    },
+    {
+      "period": "2022",
+      "country_iso": "SOM",
+      "records": 0,
+      "total_time_sec": 1.55,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "ZAF",
+      "records": 4181,
+      "total_time_sec": 4.24,
+      "db_time_sec": 0.27
+    },
+    {
+      "period": "2022",
+      "country_iso": "ZWE",
+      "records": 35,
+      "total_time_sec": 2.92,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "ESP",
+      "records": 32492,
+      "total_time_sec": 17.09,
+      "db_time_sec": 0.66
+    },
+    {
+      "period": "2022",
+      "country_iso": "SSD",
+      "records": 0,
+      "total_time_sec": 2.77,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "SDN",
+      "records": 0,
+      "total_time_sec": 1.64,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "ESH",
+      "records": 0,
+      "total_time_sec": 3.25,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "SUR",
+      "records": 6,
+      "total_time_sec": 2.23,
+      "db_time_sec": 0.24
+    },
+    {
+      "period": "2022",
+      "country_iso": "SJM",
+      "records": 0,
+      "total_time_sec": 1.58,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "SWZ",
+      "records": 20,
+      "total_time_sec": 2.26,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2022",
+      "country_iso": "SWE",
+      "records": 7520,
+      "total_time_sec": 5.5,
+      "db_time_sec": 0.87
+    },
+    {
+      "period": "2022",
+      "country_iso": "CHE",
+      "records": 0,
+      "total_time_sec": 1.84,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "SYR",
+      "records": 0,
+      "total_time_sec": 2.34,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "TJK",
+      "records": 2081,
+      "total_time_sec": 2.87,
+      "db_time_sec": 0.47
+    },
+    {
+      "period": "2022",
+      "country_iso": "THA",
+      "records": 10331,
+      "total_time_sec": 7.52,
+      "db_time_sec": 0.4
+    },
+    {
+      "period": "2022",
+      "country_iso": "TGO",
+      "records": 120,
+      "total_time_sec": 2.06,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "TKL",
+      "records": 0,
+      "total_time_sec": 26.16,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "TON",
+      "records": 6,
+      "total_time_sec": 7.3,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2022",
+      "country_iso": "TTO",
+      "records": 36,
+      "total_time_sec": 4.2,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "TUN",
+      "records": 287,
+      "total_time_sec": 2.26,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2022",
+      "country_iso": "TKM",
+      "records": 0,
+      "total_time_sec": 1.57,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "TCA",
+      "records": 0,
+      "total_time_sec": 1.7,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "TUV",
+      "records": 0,
+      "total_time_sec": 1.58,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "UGA",
+      "records": 113,
+      "total_time_sec": 6.47,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2022",
+      "country_iso": "UKR",
+      "records": 6144,
+      "total_time_sec": 6.58,
+      "db_time_sec": 0.52
+    },
+    {
+      "period": "2022",
+      "country_iso": "MKD",
+      "records": 970,
+      "total_time_sec": 3.7,
+      "db_time_sec": 0.25
+    },
+    {
+      "period": "2022",
+      "country_iso": "GBR",
+      "records": 15950,
+      "total_time_sec": 6.3,
+      "db_time_sec": 0.56
+    },
+    {
+      "period": "2022",
+      "country_iso": "TZA",
+      "records": 229,
+      "total_time_sec": 3.13,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2022",
+      "country_iso": "VIR",
+      "records": 0,
+      "total_time_sec": 1.59,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "BFA",
+      "records": 163,
+      "total_time_sec": 2.27,
+      "db_time_sec": 0.23
+    },
+    {
+      "period": "2022",
+      "country_iso": "URY",
+      "records": 884,
+      "total_time_sec": 2.29,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2022",
+      "country_iso": "VEN",
+      "records": 0,
+      "total_time_sec": 1.52,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "WLF",
+      "records": 0,
+      "total_time_sec": 1.53,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "WSM",
+      "records": 0,
+      "total_time_sec": 1.99,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "YEM",
+      "records": 0,
+      "total_time_sec": 1.6,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2022",
+      "country_iso": "ZMB",
+      "records": 703,
+      "total_time_sec": 2.1,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "CHN",
+      "records": 6074,
+      "total_time_sec": 3.93,
+      "db_time_sec": 0.94
+    },
+    {
+      "period": "2023",
+      "country_iso": "TUR",
+      "records": 83020,
+      "total_time_sec": 33.27,
+      "db_time_sec": 0.96
+    },
+    {
+      "period": "2023",
+      "country_iso": "IND",
+      "records": 0,
+      "total_time_sec": 1.86,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "DEU",
+      "records": 50364,
+      "total_time_sec": 12.36,
+      "db_time_sec": 0.71
+    },
+    {
+      "period": "2023",
+      "country_iso": "ITA",
+      "records": 2615,
+      "total_time_sec": 2.8,
+      "db_time_sec": 0.5
+    },
+    {
+      "period": "2023",
+      "country_iso": "NLD",
+      "records": 1904,
+      "total_time_sec": 2.62,
+      "db_time_sec": 0.37
+    },
+    {
+      "period": "2023",
+      "country_iso": "FRA",
+      "records": 0,
+      "total_time_sec": 1.52,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "BLR",
+      "records": 0,
+      "total_time_sec": 1.83,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "KAZ",
+      "records": 8002,
+      "total_time_sec": 8.07,
+      "db_time_sec": 1.1
+    },
+    {
+      "period": "2023",
+      "country_iso": "ARM",
+      "records": 31426,
+      "total_time_sec": 9.3,
+      "db_time_sec": 0.93
+    },
+    {
+      "period": "2023",
+      "country_iso": "KGZ",
+      "records": 9449,
+      "total_time_sec": 4.06,
+      "db_time_sec": 0.65
+    },
+    {
+      "period": "2023",
+      "country_iso": "UZB",
+      "records": 4417,
+      "total_time_sec": 3.32,
+      "db_time_sec": 0.66
+    },
+    {
+      "period": "2023",
+      "country_iso": "ARE",
+      "records": 3497,
+      "total_time_sec": 4.16,
+      "db_time_sec": 0.55
+    },
+    {
+      "period": "2023",
+      "country_iso": "SAU",
+      "records": 532,
+      "total_time_sec": 3.46,
+      "db_time_sec": 0.23
+    },
+    {
+      "period": "2023",
+      "country_iso": "BRA",
+      "records": 2138,
+      "total_time_sec": 2.39,
+      "db_time_sec": 0.27
+    },
+    {
+      "period": "2023",
+      "country_iso": "EGY",
+      "records": 987,
+      "total_time_sec": 2.82,
+      "db_time_sec": 0.27
+    },
+    {
+      "period": "2023",
+      "country_iso": "USA",
+      "records": 0,
+      "total_time_sec": 1.6,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "JPN",
+      "records": 1213,
+      "total_time_sec": 2.44,
+      "db_time_sec": 0.31
+    },
+    {
+      "period": "2023",
+      "country_iso": "KOR",
+      "records": 3106,
+      "total_time_sec": 5.98,
+      "db_time_sec": 0.5
+    },
+    {
+      "period": "2023",
+      "country_iso": "AFG",
+      "records": 0,
+      "total_time_sec": 1.53,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "ALB",
+      "records": 211,
+      "total_time_sec": 2.05,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "DZA",
+      "records": 0,
+      "total_time_sec": 2.27,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "AND",
+      "records": 16,
+      "total_time_sec": 2.59,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "AGO",
+      "records": 176,
+      "total_time_sec": 2.09,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "ATG",
+      "records": 4,
+      "total_time_sec": 2.0,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "AZE",
+      "records": 25162,
+      "total_time_sec": 6.98,
+      "db_time_sec": 0.55
+    },
+    {
+      "period": "2023",
+      "country_iso": "ARG",
+      "records": 665,
+      "total_time_sec": 2.22,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2023",
+      "country_iso": "AUS",
+      "records": 473,
+      "total_time_sec": 2.1,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2023",
+      "country_iso": "AUT",
+      "records": 2095,
+      "total_time_sec": 2.73,
+      "db_time_sec": 0.41
+    },
+    {
+      "period": "2023",
+      "country_iso": "BHS",
+      "records": 1,
+      "total_time_sec": 3.18,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "BHR",
+      "records": 243,
+      "total_time_sec": 14.74,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2023",
+      "country_iso": "BGD",
+      "records": 0,
+      "total_time_sec": 1.77,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "BRB",
+      "records": 4,
+      "total_time_sec": 2.53,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "BEL",
+      "records": 1329,
+      "total_time_sec": 2.3,
+      "db_time_sec": 0.3
+    },
+    {
+      "period": "2023",
+      "country_iso": "BMU",
+      "records": 3,
+      "total_time_sec": 2.61,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "BTN",
+      "records": 10,
+      "total_time_sec": 2.15,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "BOL",
+      "records": 398,
+      "total_time_sec": 2.18,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2023",
+      "country_iso": "BIH",
+      "records": 4315,
+      "total_time_sec": 2.88,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2023",
+      "country_iso": "BWA",
+      "records": 23,
+      "total_time_sec": 2.01,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "BLZ",
+      "records": 22,
+      "total_time_sec": 1.94,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "SLB",
+      "records": 0,
+      "total_time_sec": 1.55,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "VGB",
+      "records": 0,
+      "total_time_sec": 2.41,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "BRN",
+      "records": 49,
+      "total_time_sec": 2.03,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "BGR",
+      "records": 5000,
+      "total_time_sec": 2.93,
+      "db_time_sec": 0.29
+    },
+    {
+      "period": "2023",
+      "country_iso": "MMR",
+      "records": 616,
+      "total_time_sec": 2.18,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "BDI",
+      "records": 90,
+      "total_time_sec": 3.15,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "KHM",
+      "records": 208,
+      "total_time_sec": 44.67,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "CMR",
+      "records": 225,
+      "total_time_sec": 9.41,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "CAN",
+      "records": 3172,
+      "total_time_sec": 3.67,
+      "db_time_sec": 0.24
+    },
+    {
+      "period": "2023",
+      "country_iso": "CPV",
+      "records": 2,
+      "total_time_sec": 2.73,
+      "db_time_sec": 0.17
+    },
+    {
+      "period": "2023",
+      "country_iso": "CYM",
+      "records": 0,
+      "total_time_sec": 2.24,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "CAF",
+      "records": 4,
+      "total_time_sec": 2.59,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "LKA",
+      "records": 279,
+      "total_time_sec": 3.02,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2023",
+      "country_iso": "TCD",
+      "records": 0,
+      "total_time_sec": 1.97,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "CHL",
+      "records": 200,
+      "total_time_sec": 2.86,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2023",
+      "country_iso": "COL",
+      "records": 1954,
+      "total_time_sec": 2.54,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2023",
+      "country_iso": "COM",
+      "records": 0,
+      "total_time_sec": 2.46,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "COG",
+      "records": 34,
+      "total_time_sec": 2.15,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "COD",
+      "records": 28,
+      "total_time_sec": 2.14,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "COK",
+      "records": 0,
+      "total_time_sec": 1.66,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "CRI",
+      "records": 94,
+      "total_time_sec": 1.94,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "HRV",
+      "records": 395,
+      "total_time_sec": 2.14,
+      "db_time_sec": 0.23
+    },
+    {
+      "period": "2023",
+      "country_iso": "CUB",
+      "records": 0,
+      "total_time_sec": 1.53,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "CYP",
+      "records": 2354,
+      "total_time_sec": 2.47,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2023",
+      "country_iso": "CZE",
+      "records": 11064,
+      "total_time_sec": 3.73,
+      "db_time_sec": 0.46
+    },
+    {
+      "period": "2023",
+      "country_iso": "BEN",
+      "records": 88,
+      "total_time_sec": 2.72,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "DNK",
+      "records": 818,
+      "total_time_sec": 2.21,
+      "db_time_sec": 0.25
+    },
+    {
+      "period": "2023",
+      "country_iso": "DMA",
+      "records": 1,
+      "total_time_sec": 15.02,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "DOM",
+      "records": 78,
+      "total_time_sec": 1.92,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "ECU",
+      "records": 226,
+      "total_time_sec": 18.76,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2023",
+      "country_iso": "SLV",
+      "records": 56,
+      "total_time_sec": 2.98,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "GNQ",
+      "records": 0,
+      "total_time_sec": 1.52,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "ETH",
+      "records": 138,
+      "total_time_sec": 2.12,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "ERI",
+      "records": 0,
+      "total_time_sec": 1.57,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "EST",
+      "records": 24761,
+      "total_time_sec": 7.51,
+      "db_time_sec": 0.47
+    },
+    {
+      "period": "2023",
+      "country_iso": "FRO",
+      "records": 0,
+      "total_time_sec": 1.58,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "FLK",
+      "records": 0,
+      "total_time_sec": 1.62,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "FJI",
+      "records": 1,
+      "total_time_sec": 2.08,
+      "db_time_sec": 0.17
+    },
+    {
+      "period": "2023",
+      "country_iso": "FIN",
+      "records": 4338,
+      "total_time_sec": 3.2,
+      "db_time_sec": 0.42
+    },
+    {
+      "period": "2023",
+      "country_iso": "GUF",
+      "records": 0,
+      "total_time_sec": 1.59,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "PYF",
+      "records": 0,
+      "total_time_sec": 2.66,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "DJI",
+      "records": 9,
+      "total_time_sec": 2.08,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "GAB",
+      "records": 100,
+      "total_time_sec": 2.2,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "GEO",
+      "records": 5982,
+      "total_time_sec": 3.49,
+      "db_time_sec": 0.48
+    },
+    {
+      "period": "2023",
+      "country_iso": "GMB",
+      "records": 1,
+      "total_time_sec": 2.09,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "PSE",
+      "records": 81,
+      "total_time_sec": 2.21,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2023",
+      "country_iso": "GHA",
+      "records": 512,
+      "total_time_sec": 2.57,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "GIB",
+      "records": 0,
+      "total_time_sec": 1.54,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "KIR",
+      "records": 0,
+      "total_time_sec": 2.14,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "GRC",
+      "records": 847,
+      "total_time_sec": 15.05,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2023",
+      "country_iso": "GRL",
+      "records": 0,
+      "total_time_sec": 1.62,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "GRD",
+      "records": 4,
+      "total_time_sec": 2.5,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "GLP",
+      "records": 0,
+      "total_time_sec": 1.92,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "GUM",
+      "records": 0,
+      "total_time_sec": 2.55,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "GTM",
+      "records": 121,
+      "total_time_sec": 2.68,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2023",
+      "country_iso": "GIN",
+      "records": 0,
+      "total_time_sec": 16.8,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "GUY",
+      "records": 12,
+      "total_time_sec": 1.86,
+      "db_time_sec": 0.17
+    },
+    {
+      "period": "2023",
+      "country_iso": "HTI",
+      "records": 0,
+      "total_time_sec": 1.9,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "VAT",
+      "records": 0,
+      "total_time_sec": 1.57,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "HND",
+      "records": 113,
+      "total_time_sec": 3.13,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2023",
+      "country_iso": "HKG",
+      "records": 1028,
+      "total_time_sec": 2.2,
+      "db_time_sec": 0.27
+    },
+    {
+      "period": "2023",
+      "country_iso": "HUN",
+      "records": 4556,
+      "total_time_sec": 2.71,
+      "db_time_sec": 0.28
+    },
+    {
+      "period": "2023",
+      "country_iso": "ISL",
+      "records": 155,
+      "total_time_sec": 2.07,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2023",
+      "country_iso": "IDN",
+      "records": 2137,
+      "total_time_sec": 2.37,
+      "db_time_sec": 0.27
+    },
+    {
+      "period": "2023",
+      "country_iso": "IRN",
+      "records": 0,
+      "total_time_sec": 2.01,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "IRQ",
+      "records": 0,
+      "total_time_sec": 1.5,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "IRL",
+      "records": 890,
+      "total_time_sec": 2.28,
+      "db_time_sec": 0.27
+    },
+    {
+      "period": "2023",
+      "country_iso": "ISR",
+      "records": 1297,
+      "total_time_sec": 2.41,
+      "db_time_sec": 0.3
+    },
+    {
+      "period": "2023",
+      "country_iso": "CIV",
+      "records": 118,
+      "total_time_sec": 2.21,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2023",
+      "country_iso": "JAM",
+      "records": 13,
+      "total_time_sec": 13.96,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "JOR",
+      "records": 182,
+      "total_time_sec": 2.12,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2023",
+      "country_iso": "KEN",
+      "records": 119,
+      "total_time_sec": 2.0,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2023",
+      "country_iso": "PRK",
+      "records": 0,
+      "total_time_sec": 1.53,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "KWT",
+      "records": 355,
+      "total_time_sec": 2.27,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2023",
+      "country_iso": "LAO",
+      "records": 61,
+      "total_time_sec": 2.26,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "LBN",
+      "records": 268,
+      "total_time_sec": 15.17,
+      "db_time_sec": 0.54
+    },
+    {
+      "period": "2023",
+      "country_iso": "LSO",
+      "records": 0,
+      "total_time_sec": 1.85,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "LVA",
+      "records": 9673,
+      "total_time_sec": 3.9,
+      "db_time_sec": 0.64
+    },
+    {
+      "period": "2023",
+      "country_iso": "LBR",
+      "records": 15,
+      "total_time_sec": 1.98,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "LBY",
+      "records": 0,
+      "total_time_sec": 1.51,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "LIE",
+      "records": 0,
+      "total_time_sec": 1.83,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "LTU",
+      "records": 3090,
+      "total_time_sec": 4.15,
+      "db_time_sec": 0.53
+    },
+    {
+      "period": "2023",
+      "country_iso": "LUX",
+      "records": 2680,
+      "total_time_sec": 2.52,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2023",
+      "country_iso": "MAC",
+      "records": 190,
+      "total_time_sec": 2.03,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "MDG",
+      "records": 128,
+      "total_time_sec": 1.95,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "MWI",
+      "records": 74,
+      "total_time_sec": 1.92,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "MYS",
+      "records": 1833,
+      "total_time_sec": 2.49,
+      "db_time_sec": 0.26
+    },
+    {
+      "period": "2023",
+      "country_iso": "MDV",
+      "records": 148,
+      "total_time_sec": 2.12,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "MLI",
+      "records": 28,
+      "total_time_sec": 2.24,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "MLT",
+      "records": 1202,
+      "total_time_sec": 17.57,
+      "db_time_sec": 0.23
+    },
+    {
+      "period": "2023",
+      "country_iso": "MTQ",
+      "records": 0,
+      "total_time_sec": 2.22,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "MRT",
+      "records": 11,
+      "total_time_sec": 2.38,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "MUS",
+      "records": 106,
+      "total_time_sec": 1.92,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "MEX",
+      "records": 393,
+      "total_time_sec": 2.14,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "MCO",
+      "records": 0,
+      "total_time_sec": 1.51,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "MNG",
+      "records": 2086,
+      "total_time_sec": 2.91,
+      "db_time_sec": 0.42
+    },
+    {
+      "period": "2023",
+      "country_iso": "MDA",
+      "records": 8326,
+      "total_time_sec": 3.48,
+      "db_time_sec": 0.34
+    },
+    {
+      "period": "2023",
+      "country_iso": "MNE",
+      "records": 3780,
+      "total_time_sec": 2.61,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2023",
+      "country_iso": "MSR",
+      "records": 0,
+      "total_time_sec": 1.78,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "MAR",
+      "records": 550,
+      "total_time_sec": 2.14,
+      "db_time_sec": 0.24
+    },
+    {
+      "period": "2023",
+      "country_iso": "MOZ",
+      "records": 170,
+      "total_time_sec": 2.04,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "OMN",
+      "records": 324,
+      "total_time_sec": 2.07,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2023",
+      "country_iso": "NAM",
+      "records": 586,
+      "total_time_sec": 2.06,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "NRU",
+      "records": 0,
+      "total_time_sec": 13.92,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "NPL",
+      "records": 0,
+      "total_time_sec": 1.73,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "CUW",
+      "records": 0,
+      "total_time_sec": 1.65,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "ABW",
+      "records": 0,
+      "total_time_sec": 2.01,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "SXM",
+      "records": 0,
+      "total_time_sec": 1.56,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "NCL",
+      "records": 0,
+      "total_time_sec": 1.59,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "VUT",
+      "records": 0,
+      "total_time_sec": 16.9,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "NZL",
+      "records": 250,
+      "total_time_sec": 2.04,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2023",
+      "country_iso": "NIC",
+      "records": 128,
+      "total_time_sec": 2.2,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2023",
+      "country_iso": "NER",
+      "records": 7,
+      "total_time_sec": 2.39,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "NGA",
+      "records": 83,
+      "total_time_sec": 2.2,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2023",
+      "country_iso": "NIU",
+      "records": 0,
+      "total_time_sec": 1.54,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "NFK",
+      "records": 0,
+      "total_time_sec": 1.5,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "NOR",
+      "records": 0,
+      "total_time_sec": 1.56,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "MNP",
+      "records": 0,
+      "total_time_sec": 1.55,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "FSM",
+      "records": 0,
+      "total_time_sec": 1.55,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "MHL",
+      "records": 0,
+      "total_time_sec": 1.53,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "PLW",
+      "records": 0,
+      "total_time_sec": 1.52,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "PAK",
+      "records": 229,
+      "total_time_sec": 2.04,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2023",
+      "country_iso": "PAN",
+      "records": 44,
+      "total_time_sec": 2.25,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "PNG",
+      "records": 4,
+      "total_time_sec": 18.19,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "PRY",
+      "records": 166,
+      "total_time_sec": 1.93,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "PER",
+      "records": 334,
+      "total_time_sec": 2.08,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2023",
+      "country_iso": "PHL",
+      "records": 221,
+      "total_time_sec": 2.92,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2023",
+      "country_iso": "PCN",
+      "records": 0,
+      "total_time_sec": 1.62,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "POL",
+      "records": 3643,
+      "total_time_sec": 2.9,
+      "db_time_sec": 0.56
+    },
+    {
+      "period": "2023",
+      "country_iso": "PRT",
+      "records": 7830,
+      "total_time_sec": 17.16,
+      "db_time_sec": 0.29
+    },
+    {
+      "period": "2023",
+      "country_iso": "GNB",
+      "records": 0,
+      "total_time_sec": 1.56,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "TLS",
+      "records": 2,
+      "total_time_sec": 1.98,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "PRI",
+      "records": 0,
+      "total_time_sec": 1.54,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "QAT",
+      "records": 67,
+      "total_time_sec": 2.28,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "ROU",
+      "records": 3128,
+      "total_time_sec": 2.66,
+      "db_time_sec": 0.23
+    },
+    {
+      "period": "2023",
+      "country_iso": "RWA",
+      "records": 0,
+      "total_time_sec": 2.29,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "SHN",
+      "records": 0,
+      "total_time_sec": 1.91,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "KNA",
+      "records": 0,
+      "total_time_sec": 2.22,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "LCA",
+      "records": 0,
+      "total_time_sec": 2.46,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "MAF",
+      "records": 0,
+      "total_time_sec": 2.38,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "SPM",
+      "records": 0,
+      "total_time_sec": 1.61,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "VCT",
+      "records": 2,
+      "total_time_sec": 2.7,
+      "db_time_sec": 0.17
+    },
+    {
+      "period": "2023",
+      "country_iso": "SMR",
+      "records": 0,
+      "total_time_sec": 1.72,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "STP",
+      "records": 0,
+      "total_time_sec": 17.13,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "SEN",
+      "records": 79,
+      "total_time_sec": 2.93,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2023",
+      "country_iso": "SRB",
+      "records": 19728,
+      "total_time_sec": 6.19,
+      "db_time_sec": 0.49
+    },
+    {
+      "period": "2023",
+      "country_iso": "SYC",
+      "records": 45,
+      "total_time_sec": 2.2,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "SLE",
+      "records": 0,
+      "total_time_sec": 1.75,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "SGP",
+      "records": 814,
+      "total_time_sec": 3.2,
+      "db_time_sec": 0.25
+    },
+    {
+      "period": "2023",
+      "country_iso": "SVK",
+      "records": 8895,
+      "total_time_sec": 4.19,
+      "db_time_sec": 0.3
+    },
+    {
+      "period": "2023",
+      "country_iso": "VNM",
+      "records": 3288,
+      "total_time_sec": 2.73,
+      "db_time_sec": 0.31
+    },
+    {
+      "period": "2023",
+      "country_iso": "SVN",
+      "records": 8120,
+      "total_time_sec": 3.73,
+      "db_time_sec": 0.29
+    },
+    {
+      "period": "2023",
+      "country_iso": "SOM",
+      "records": 0,
+      "total_time_sec": 1.62,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "ZAF",
+      "records": 3231,
+      "total_time_sec": 2.68,
+      "db_time_sec": 0.24
+    },
+    {
+      "period": "2023",
+      "country_iso": "ZWE",
+      "records": 25,
+      "total_time_sec": 2.1,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "ESP",
+      "records": 16512,
+      "total_time_sec": 5.76,
+      "db_time_sec": 0.37
+    },
+    {
+      "period": "2023",
+      "country_iso": "SSD",
+      "records": 0,
+      "total_time_sec": 1.61,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "SDN",
+      "records": 0,
+      "total_time_sec": 1.55,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "ESH",
+      "records": 0,
+      "total_time_sec": 1.61,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "SUR",
+      "records": 5,
+      "total_time_sec": 2.12,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "SJM",
+      "records": 0,
+      "total_time_sec": 2.22,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "SWZ",
+      "records": 21,
+      "total_time_sec": 3.08,
+      "db_time_sec": 0.17
+    },
+    {
+      "period": "2023",
+      "country_iso": "SWE",
+      "records": 1563,
+      "total_time_sec": 3.61,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2023",
+      "country_iso": "CHE",
+      "records": 0,
+      "total_time_sec": 16.52,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "SYR",
+      "records": 0,
+      "total_time_sec": 1.77,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "TJK",
+      "records": 1980,
+      "total_time_sec": 3.02,
+      "db_time_sec": 0.43
+    },
+    {
+      "period": "2023",
+      "country_iso": "THA",
+      "records": 9197,
+      "total_time_sec": 3.65,
+      "db_time_sec": 0.37
+    },
+    {
+      "period": "2023",
+      "country_iso": "TGO",
+      "records": 24,
+      "total_time_sec": 2.07,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "TKL",
+      "records": 0,
+      "total_time_sec": 1.7,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "TON",
+      "records": 0,
+      "total_time_sec": 1.75,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "TTO",
+      "records": 40,
+      "total_time_sec": 1.95,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "TUN",
+      "records": 200,
+      "total_time_sec": 2.39,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2023",
+      "country_iso": "TKM",
+      "records": 0,
+      "total_time_sec": 1.53,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "TCA",
+      "records": 0,
+      "total_time_sec": 1.52,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "TUV",
+      "records": 0,
+      "total_time_sec": 2.4,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "UGA",
+      "records": 86,
+      "total_time_sec": 2.67,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "UKR",
+      "records": 30,
+      "total_time_sec": 15.17,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2023",
+      "country_iso": "MKD",
+      "records": 494,
+      "total_time_sec": 2.12,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2023",
+      "country_iso": "GBR",
+      "records": 3992,
+      "total_time_sec": 4.05,
+      "db_time_sec": 0.26
+    },
+    {
+      "period": "2023",
+      "country_iso": "TZA",
+      "records": 115,
+      "total_time_sec": 2.01,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "VIR",
+      "records": 0,
+      "total_time_sec": 1.52,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "BFA",
+      "records": 111,
+      "total_time_sec": 2.74,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2023",
+      "country_iso": "URY",
+      "records": 382,
+      "total_time_sec": 2.1,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2023",
+      "country_iso": "VEN",
+      "records": 0,
+      "total_time_sec": 16.15,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "WLF",
+      "records": 0,
+      "total_time_sec": 1.5,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "WSM",
+      "records": 0,
+      "total_time_sec": 1.77,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "YEM",
+      "records": 0,
+      "total_time_sec": 1.52,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2023",
+      "country_iso": "ZMB",
+      "records": 509,
+      "total_time_sec": 1.97,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "CHN",
+      "records": 6136,
+      "total_time_sec": 3.87,
+      "db_time_sec": 0.84
+    },
+    {
+      "period": "2024",
+      "country_iso": "TUR",
+      "records": 78988,
+      "total_time_sec": 19.97,
+      "db_time_sec": 0.86
+    },
+    {
+      "period": "2024",
+      "country_iso": "IND",
+      "records": 0,
+      "total_time_sec": 1.85,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "DEU",
+      "records": 40420,
+      "total_time_sec": 11.05,
+      "db_time_sec": 0.57
+    },
+    {
+      "period": "2024",
+      "country_iso": "ITA",
+      "records": 2232,
+      "total_time_sec": 2.9,
+      "db_time_sec": 0.43
+    },
+    {
+      "period": "2024",
+      "country_iso": "NLD",
+      "records": 1640,
+      "total_time_sec": 2.45,
+      "db_time_sec": 0.33
+    },
+    {
+      "period": "2024",
+      "country_iso": "FRA",
+      "records": 0,
+      "total_time_sec": 1.55,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "BLR",
+      "records": 0,
+      "total_time_sec": 1.55,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "KAZ",
+      "records": 7964,
+      "total_time_sec": 4.19,
+      "db_time_sec": 1.06
+    },
+    {
+      "period": "2024",
+      "country_iso": "ARM",
+      "records": 30566,
+      "total_time_sec": 21.51,
+      "db_time_sec": 0.9
+    },
+    {
+      "period": "2024",
+      "country_iso": "KGZ",
+      "records": 8679,
+      "total_time_sec": 3.53,
+      "db_time_sec": 0.59
+    },
+    {
+      "period": "2024",
+      "country_iso": "UZB",
+      "records": 4183,
+      "total_time_sec": 2.98,
+      "db_time_sec": 0.64
+    },
+    {
+      "period": "2024",
+      "country_iso": "ARE",
+      "records": 0,
+      "total_time_sec": 1.54,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "SAU",
+      "records": 578,
+      "total_time_sec": 2.17,
+      "db_time_sec": 0.24
+    },
+    {
+      "period": "2024",
+      "country_iso": "BRA",
+      "records": 2127,
+      "total_time_sec": 2.49,
+      "db_time_sec": 0.27
+    },
+    {
+      "period": "2024",
+      "country_iso": "EGY",
+      "records": 1022,
+      "total_time_sec": 2.27,
+      "db_time_sec": 0.3
+    },
+    {
+      "period": "2024",
+      "country_iso": "USA",
+      "records": 0,
+      "total_time_sec": 1.6,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "JPN",
+      "records": 921,
+      "total_time_sec": 2.27,
+      "db_time_sec": 0.28
+    },
+    {
+      "period": "2024",
+      "country_iso": "KOR",
+      "records": 2859,
+      "total_time_sec": 2.67,
+      "db_time_sec": 0.49
+    },
+    {
+      "period": "2024",
+      "country_iso": "AFG",
+      "records": 0,
+      "total_time_sec": 1.56,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "ALB",
+      "records": 146,
+      "total_time_sec": 2.05,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "DZA",
+      "records": 0,
+      "total_time_sec": 2.17,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "AND",
+      "records": 0,
+      "total_time_sec": 1.69,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "AGO",
+      "records": 146,
+      "total_time_sec": 2.4,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2024",
+      "country_iso": "ATG",
+      "records": 0,
+      "total_time_sec": 1.74,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "AZE",
+      "records": 24182,
+      "total_time_sec": 6.73,
+      "db_time_sec": 0.53
+    },
+    {
+      "period": "2024",
+      "country_iso": "ARG",
+      "records": 597,
+      "total_time_sec": 2.26,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2024",
+      "country_iso": "AUS",
+      "records": 321,
+      "total_time_sec": 3.26,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2024",
+      "country_iso": "AUT",
+      "records": 1771,
+      "total_time_sec": 2.43,
+      "db_time_sec": 0.34
+    },
+    {
+      "period": "2024",
+      "country_iso": "BHS",
+      "records": 3,
+      "total_time_sec": 2.15,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "BHR",
+      "records": 192,
+      "total_time_sec": 14.0,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2024",
+      "country_iso": "BGD",
+      "records": 0,
+      "total_time_sec": 1.54,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "BRB",
+      "records": 3,
+      "total_time_sec": 15.49,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "BEL",
+      "records": 1092,
+      "total_time_sec": 3.08,
+      "db_time_sec": 0.28
+    },
+    {
+      "period": "2024",
+      "country_iso": "BMU",
+      "records": 2,
+      "total_time_sec": 2.25,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2024",
+      "country_iso": "BTN",
+      "records": 0,
+      "total_time_sec": 1.55,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "BOL",
+      "records": 375,
+      "total_time_sec": 2.1,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2024",
+      "country_iso": "BIH",
+      "records": 3928,
+      "total_time_sec": 2.57,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2024",
+      "country_iso": "BWA",
+      "records": 0,
+      "total_time_sec": 1.57,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "BLZ",
+      "records": 26,
+      "total_time_sec": 2.02,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "SLB",
+      "records": 0,
+      "total_time_sec": 1.92,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "VGB",
+      "records": 0,
+      "total_time_sec": 1.59,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "BRN",
+      "records": 14,
+      "total_time_sec": 2.52,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "BGR",
+      "records": 4855,
+      "total_time_sec": 5.02,
+      "db_time_sec": 0.29
+    },
+    {
+      "period": "2024",
+      "country_iso": "MMR",
+      "records": 668,
+      "total_time_sec": 3.5,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2024",
+      "country_iso": "BDI",
+      "records": 0,
+      "total_time_sec": 1.6,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "KHM",
+      "records": 112,
+      "total_time_sec": 2.65,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2024",
+      "country_iso": "CMR",
+      "records": 0,
+      "total_time_sec": 1.57,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "CAN",
+      "records": 2844,
+      "total_time_sec": 3.82,
+      "db_time_sec": 0.23
+    },
+    {
+      "period": "2024",
+      "country_iso": "CPV",
+      "records": 4,
+      "total_time_sec": 2.78,
+      "db_time_sec": 0.17
+    },
+    {
+      "period": "2024",
+      "country_iso": "CYM",
+      "records": 0,
+      "total_time_sec": 1.77,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "CAF",
+      "records": 6,
+      "total_time_sec": 2.48,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "LKA",
+      "records": 439,
+      "total_time_sec": 18.56,
+      "db_time_sec": 0.69
+    },
+    {
+      "period": "2024",
+      "country_iso": "TCD",
+      "records": 0,
+      "total_time_sec": 1.51,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "CHL",
+      "records": 183,
+      "total_time_sec": 1.99,
+      "db_time_sec": 0.27
+    },
+    {
+      "period": "2024",
+      "country_iso": "COL",
+      "records": 264,
+      "total_time_sec": 2.02,
+      "db_time_sec": 0.23
+    },
+    {
+      "period": "2024",
+      "country_iso": "COM",
+      "records": 0,
+      "total_time_sec": 1.9,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "COG",
+      "records": 0,
+      "total_time_sec": 1.71,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "COD",
+      "records": 0,
+      "total_time_sec": 1.58,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "COK",
+      "records": 0,
+      "total_time_sec": 2.03,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "CRI",
+      "records": 56,
+      "total_time_sec": 2.5,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2024",
+      "country_iso": "HRV",
+      "records": 417,
+      "total_time_sec": 4.18,
+      "db_time_sec": 0.26
+    },
+    {
+      "period": "2024",
+      "country_iso": "CUB",
+      "records": 0,
+      "total_time_sec": 1.55,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "CYP",
+      "records": 1410,
+      "total_time_sec": 2.72,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2024",
+      "country_iso": "CZE",
+      "records": 6715,
+      "total_time_sec": 3.63,
+      "db_time_sec": 0.62
+    },
+    {
+      "period": "2024",
+      "country_iso": "BEN",
+      "records": 27,
+      "total_time_sec": 2.09,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2024",
+      "country_iso": "DNK",
+      "records": 908,
+      "total_time_sec": 2.39,
+      "db_time_sec": 0.31
+    },
+    {
+      "period": "2024",
+      "country_iso": "DMA",
+      "records": 0,
+      "total_time_sec": 1.62,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "DOM",
+      "records": 738,
+      "total_time_sec": 2.6,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2024",
+      "country_iso": "ECU",
+      "records": 2368,
+      "total_time_sec": 3.2,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2024",
+      "country_iso": "SLV",
+      "records": 49,
+      "total_time_sec": 2.27,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2024",
+      "country_iso": "GNQ",
+      "records": 0,
+      "total_time_sec": 1.54,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "ETH",
+      "records": 0,
+      "total_time_sec": 48.0,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "ERI",
+      "records": 0,
+      "total_time_sec": 2.37,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "EST",
+      "records": 18136,
+      "total_time_sec": 6.06,
+      "db_time_sec": 0.43
+    },
+    {
+      "period": "2024",
+      "country_iso": "FRO",
+      "records": 0,
+      "total_time_sec": 1.55,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "FLK",
+      "records": 0,
+      "total_time_sec": 2.43,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "FJI",
+      "records": 1,
+      "total_time_sec": 2.11,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "FIN",
+      "records": 1975,
+      "total_time_sec": 2.47,
+      "db_time_sec": 0.27
+    },
+    {
+      "period": "2024",
+      "country_iso": "GUF",
+      "records": 0,
+      "total_time_sec": 1.53,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "PYF",
+      "records": 2,
+      "total_time_sec": 2.01,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "DJI",
+      "records": 0,
+      "total_time_sec": 1.54,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "GAB",
+      "records": 0,
+      "total_time_sec": 1.53,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "GEO",
+      "records": 5765,
+      "total_time_sec": 3.22,
+      "db_time_sec": 0.5
+    },
+    {
+      "period": "2024",
+      "country_iso": "GMB",
+      "records": 2,
+      "total_time_sec": 2.1,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "PSE",
+      "records": 0,
+      "total_time_sec": 1.66,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "GHA",
+      "records": 0,
+      "total_time_sec": 2.12,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "GIB",
+      "records": 0,
+      "total_time_sec": 1.63,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "KIR",
+      "records": 0,
+      "total_time_sec": 1.51,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "GRC",
+      "records": 791,
+      "total_time_sec": 2.45,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2024",
+      "country_iso": "GRL",
+      "records": 0,
+      "total_time_sec": 1.62,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "GRD",
+      "records": 0,
+      "total_time_sec": 1.62,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "GLP",
+      "records": 0,
+      "total_time_sec": 49.77,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "GUM",
+      "records": 0,
+      "total_time_sec": 1.49,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "GTM",
+      "records": 71,
+      "total_time_sec": 1.92,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2024",
+      "country_iso": "GIN",
+      "records": 0,
+      "total_time_sec": 1.83,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "GUY",
+      "records": 8,
+      "total_time_sec": 1.99,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "HTI",
+      "records": 0,
+      "total_time_sec": 1.52,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "VAT",
+      "records": 0,
+      "total_time_sec": 1.53,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "HND",
+      "records": 94,
+      "total_time_sec": 2.03,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2024",
+      "country_iso": "HKG",
+      "records": 1083,
+      "total_time_sec": 2.29,
+      "db_time_sec": 0.28
+    },
+    {
+      "period": "2024",
+      "country_iso": "HUN",
+      "records": 4053,
+      "total_time_sec": 2.6,
+      "db_time_sec": 0.26
+    },
+    {
+      "period": "2024",
+      "country_iso": "ISL",
+      "records": 134,
+      "total_time_sec": 2.2,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2024",
+      "country_iso": "IDN",
+      "records": 2566,
+      "total_time_sec": 2.96,
+      "db_time_sec": 0.29
+    },
+    {
+      "period": "2024",
+      "country_iso": "IRN",
+      "records": 0,
+      "total_time_sec": 1.85,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "IRQ",
+      "records": 0,
+      "total_time_sec": 2.03,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "IRL",
+      "records": 764,
+      "total_time_sec": 2.16,
+      "db_time_sec": 0.25
+    },
+    {
+      "period": "2024",
+      "country_iso": "ISR",
+      "records": 1094,
+      "total_time_sec": 2.26,
+      "db_time_sec": 0.28
+    },
+    {
+      "period": "2024",
+      "country_iso": "CIV",
+      "records": 86,
+      "total_time_sec": 1.91,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "JAM",
+      "records": 0,
+      "total_time_sec": 1.5,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "JOR",
+      "records": 0,
+      "total_time_sec": 1.52,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "KEN",
+      "records": 136,
+      "total_time_sec": 2.32,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2024",
+      "country_iso": "PRK",
+      "records": 0,
+      "total_time_sec": 52.57,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "KWT",
+      "records": 327,
+      "total_time_sec": 2.08,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2024",
+      "country_iso": "LAO",
+      "records": 0,
+      "total_time_sec": 1.54,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "LBN",
+      "records": 296,
+      "total_time_sec": 2.08,
+      "db_time_sec": 0.23
+    },
+    {
+      "period": "2024",
+      "country_iso": "LSO",
+      "records": 1,
+      "total_time_sec": 2.07,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "LVA",
+      "records": 7517,
+      "total_time_sec": 3.57,
+      "db_time_sec": 0.34
+    },
+    {
+      "period": "2024",
+      "country_iso": "LBR",
+      "records": 0,
+      "total_time_sec": 1.54,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "LBY",
+      "records": 0,
+      "total_time_sec": 1.52,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "LIE",
+      "records": 0,
+      "total_time_sec": 1.52,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "LTU",
+      "records": 2188,
+      "total_time_sec": 2.6,
+      "db_time_sec": 0.42
+    },
+    {
+      "period": "2024",
+      "country_iso": "LUX",
+      "records": 192,
+      "total_time_sec": 1.97,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2024",
+      "country_iso": "MAC",
+      "records": 154,
+      "total_time_sec": 2.09,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2024",
+      "country_iso": "MDG",
+      "records": 52,
+      "total_time_sec": 2.05,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2024",
+      "country_iso": "MWI",
+      "records": 23,
+      "total_time_sec": 2.21,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "MYS",
+      "records": 2088,
+      "total_time_sec": 2.66,
+      "db_time_sec": 0.27
+    },
+    {
+      "period": "2024",
+      "country_iso": "MDV",
+      "records": 1058,
+      "total_time_sec": 2.16,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "MLI",
+      "records": 0,
+      "total_time_sec": 2.69,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "MLT",
+      "records": 942,
+      "total_time_sec": 2.11,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2024",
+      "country_iso": "MTQ",
+      "records": 0,
+      "total_time_sec": 1.53,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "MRT",
+      "records": 14,
+      "total_time_sec": 2.02,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "MUS",
+      "records": 243,
+      "total_time_sec": 51.18,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2024",
+      "country_iso": "MEX",
+      "records": 124,
+      "total_time_sec": 2.12,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2024",
+      "country_iso": "MCO",
+      "records": 0,
+      "total_time_sec": 1.52,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "MNG",
+      "records": 0,
+      "total_time_sec": 1.52,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "MDA",
+      "records": 6541,
+      "total_time_sec": 3.3,
+      "db_time_sec": 0.3
+    },
+    {
+      "period": "2024",
+      "country_iso": "MNE",
+      "records": 1304,
+      "total_time_sec": 2.34,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2024",
+      "country_iso": "MSR",
+      "records": 0,
+      "total_time_sec": 1.77,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "MAR",
+      "records": 1045,
+      "total_time_sec": 2.27,
+      "db_time_sec": 0.23
+    },
+    {
+      "period": "2024",
+      "country_iso": "MOZ",
+      "records": 58,
+      "total_time_sec": 3.3,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2024",
+      "country_iso": "OMN",
+      "records": 0,
+      "total_time_sec": 2.08,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "NAM",
+      "records": 338,
+      "total_time_sec": 1.96,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "NRU",
+      "records": 0,
+      "total_time_sec": 1.51,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "NPL",
+      "records": 0,
+      "total_time_sec": 1.99,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "CUW",
+      "records": 0,
+      "total_time_sec": 1.74,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "ABW",
+      "records": 0,
+      "total_time_sec": 1.84,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "SXM",
+      "records": 0,
+      "total_time_sec": 2.25,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "NCL",
+      "records": 0,
+      "total_time_sec": 1.49,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "VUT",
+      "records": 0,
+      "total_time_sec": 2.21,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "NZL",
+      "records": 126,
+      "total_time_sec": 1.93,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2024",
+      "country_iso": "NIC",
+      "records": 137,
+      "total_time_sec": 2.11,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2024",
+      "country_iso": "NER",
+      "records": 5,
+      "total_time_sec": 49.96,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "NGA",
+      "records": 224,
+      "total_time_sec": 1.9,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "NIU",
+      "records": 0,
+      "total_time_sec": 2.13,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "NFK",
+      "records": 0,
+      "total_time_sec": 1.53,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "NOR",
+      "records": 0,
+      "total_time_sec": 1.55,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "MNP",
+      "records": 0,
+      "total_time_sec": 1.51,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "FSM",
+      "records": 0,
+      "total_time_sec": 1.55,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "MHL",
+      "records": 0,
+      "total_time_sec": 1.51,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "PLW",
+      "records": 0,
+      "total_time_sec": 1.52,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "PAK",
+      "records": 196,
+      "total_time_sec": 2.53,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2024",
+      "country_iso": "PAN",
+      "records": 71,
+      "total_time_sec": 1.95,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "PNG",
+      "records": 0,
+      "total_time_sec": 1.56,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "PRY",
+      "records": 134,
+      "total_time_sec": 1.99,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2024",
+      "country_iso": "PER",
+      "records": 1814,
+      "total_time_sec": 3.78,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2024",
+      "country_iso": "PHL",
+      "records": 176,
+      "total_time_sec": 3.22,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2024",
+      "country_iso": "PCN",
+      "records": 0,
+      "total_time_sec": 2.54,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "POL",
+      "records": 2830,
+      "total_time_sec": 3.7,
+      "db_time_sec": 0.49
+    },
+    {
+      "period": "2024",
+      "country_iso": "PRT",
+      "records": 6824,
+      "total_time_sec": 3.45,
+      "db_time_sec": 0.26
+    },
+    {
+      "period": "2024",
+      "country_iso": "GNB",
+      "records": 0,
+      "total_time_sec": 1.71,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "TLS",
+      "records": 0,
+      "total_time_sec": 1.88,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "PRI",
+      "records": 0,
+      "total_time_sec": 18.13,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "QAT",
+      "records": 184,
+      "total_time_sec": 14.86,
+      "db_time_sec": 0.21
+    },
+    {
+      "period": "2024",
+      "country_iso": "ROU",
+      "records": 1507,
+      "total_time_sec": 2.29,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2024",
+      "country_iso": "RWA",
+      "records": 0,
+      "total_time_sec": 1.53,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "SHN",
+      "records": 0,
+      "total_time_sec": 1.55,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "KNA",
+      "records": 0,
+      "total_time_sec": 1.94,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "LCA",
+      "records": 0,
+      "total_time_sec": 2.49,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "MAF",
+      "records": 0,
+      "total_time_sec": 2.36,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "SPM",
+      "records": 0,
+      "total_time_sec": 1.85,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "VCT",
+      "records": 0,
+      "total_time_sec": 2.17,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "SMR",
+      "records": 0,
+      "total_time_sec": 1.92,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "STP",
+      "records": 0,
+      "total_time_sec": 1.57,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "SEN",
+      "records": 72,
+      "total_time_sec": 2.1,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2024",
+      "country_iso": "SRB",
+      "records": 16907,
+      "total_time_sec": 5.31,
+      "db_time_sec": 0.46
+    },
+    {
+      "period": "2024",
+      "country_iso": "SYC",
+      "records": 130,
+      "total_time_sec": 2.29,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2024",
+      "country_iso": "SLE",
+      "records": 0,
+      "total_time_sec": 1.56,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "SGP",
+      "records": 612,
+      "total_time_sec": 2.89,
+      "db_time_sec": 0.24
+    },
+    {
+      "period": "2024",
+      "country_iso": "SVK",
+      "records": 8173,
+      "total_time_sec": 3.32,
+      "db_time_sec": 0.26
+    },
+    {
+      "period": "2024",
+      "country_iso": "VNM",
+      "records": 0,
+      "total_time_sec": 1.71,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "SVN",
+      "records": 9392,
+      "total_time_sec": 3.72,
+      "db_time_sec": 0.28
+    },
+    {
+      "period": "2024",
+      "country_iso": "SOM",
+      "records": 0,
+      "total_time_sec": 17.67,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "ZAF",
+      "records": 2789,
+      "total_time_sec": 2.36,
+      "db_time_sec": 0.24
+    },
+    {
+      "period": "2024",
+      "country_iso": "ZWE",
+      "records": 36,
+      "total_time_sec": 2.13,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "ESP",
+      "records": 15646,
+      "total_time_sec": 7.37,
+      "db_time_sec": 0.36
+    },
+    {
+      "period": "2024",
+      "country_iso": "SSD",
+      "records": 0,
+      "total_time_sec": 1.55,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "SDN",
+      "records": 0,
+      "total_time_sec": 1.99,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "ESH",
+      "records": 0,
+      "total_time_sec": 1.52,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "SUR",
+      "records": 4,
+      "total_time_sec": 2.1,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "SJM",
+      "records": 0,
+      "total_time_sec": 1.57,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "SWZ",
+      "records": 0,
+      "total_time_sec": 1.57,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "SWE",
+      "records": 2245,
+      "total_time_sec": 2.48,
+      "db_time_sec": 0.24
+    },
+    {
+      "period": "2024",
+      "country_iso": "CHE",
+      "records": 0,
+      "total_time_sec": 1.74,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "SYR",
+      "records": 0,
+      "total_time_sec": 1.8,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "TJK",
+      "records": 0,
+      "total_time_sec": 2.05,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "THA",
+      "records": 10541,
+      "total_time_sec": 4.22,
+      "db_time_sec": 0.41
+    },
+    {
+      "period": "2024",
+      "country_iso": "TGO",
+      "records": 31,
+      "total_time_sec": 2.21,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "TKL",
+      "records": 0,
+      "total_time_sec": 1.56,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "TON",
+      "records": 0,
+      "total_time_sec": 1.57,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "TTO",
+      "records": 32,
+      "total_time_sec": 1.94,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "TUN",
+      "records": 184,
+      "total_time_sec": 3.05,
+      "db_time_sec": 0.23
+    },
+    {
+      "period": "2024",
+      "country_iso": "TKM",
+      "records": 0,
+      "total_time_sec": 16.36,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "TCA",
+      "records": 0,
+      "total_time_sec": 2.42,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "TUV",
+      "records": 0,
+      "total_time_sec": 2.21,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "UGA",
+      "records": 93,
+      "total_time_sec": 2.65,
+      "db_time_sec": 0.2
+    },
+    {
+      "period": "2024",
+      "country_iso": "UKR",
+      "records": 50,
+      "total_time_sec": 17.79,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "MKD",
+      "records": 320,
+      "total_time_sec": 2.47,
+      "db_time_sec": 0.19
+    },
+    {
+      "period": "2024",
+      "country_iso": "GBR",
+      "records": 2398,
+      "total_time_sec": 2.53,
+      "db_time_sec": 0.22
+    },
+    {
+      "period": "2024",
+      "country_iso": "TZA",
+      "records": 120,
+      "total_time_sec": 1.97,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "VIR",
+      "records": 0,
+      "total_time_sec": 1.51,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "BFA",
+      "records": 89,
+      "total_time_sec": 2.66,
+      "db_time_sec": 0.18
+    },
+    {
+      "period": "2024",
+      "country_iso": "URY",
+      "records": 97,
+      "total_time_sec": 5.62,
+      "db_time_sec": 0.26
+    },
+    {
+      "period": "2024",
+      "country_iso": "VEN",
+      "records": 0,
+      "total_time_sec": 16.8,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "WLF",
+      "records": 0,
+      "total_time_sec": 9.56,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "WSM",
+      "records": 0,
+      "total_time_sec": 1.73,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "YEM",
+      "records": 0,
+      "total_time_sec": 1.51,
+      "db_time_sec": 0.0
+    },
+    {
+      "period": "2024",
+      "country_iso": "ZMB",
+      "records": 33,
+      "total_time_sec": 2.96,
+      "db_time_sec": 0.28
+    }
+  ],
+  "total_elapsed_sec": 3564.819599
+}

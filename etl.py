@@ -5,19 +5,22 @@ import json
 import random
 import logging
 import logging.handlers
+import asyncio
 import argparse
 import datetime
-from typing import Optional, Dict, List, Any
-import requests
+from pathlib import Path
+from typing import Optional, Dict, List, Any, Union
+
+import aiohttp
 import pandas as pd
 from sqlalchemy import create_engine, text
+from sqlalchemy.dialects.postgresql import insert
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field, field_validator, ValidationError
-from tqdm import tqdm
+from tqdm.asyncio import tqdm
 
 # Load environment variables
 load_dotenv()
-
 
 # ============================================================
 # IMPROVEMENT #4: Structured Logging (JSON + Console)
@@ -299,10 +302,14 @@ class TradeGapETL:
     # IMPROVEMENT #1 & #6: Exponential Backoff with Jitter
     # IMPROVEMENT #8: Smart Pagination (100k Limit Handling)
     # ============================================================
-    def fetch_data_with_retry(self, reporter: str, partner: str, period: str, 
+    # ============================================================
+    # IMPROVEMENT #1 & #6: Exponential Backoff with Jitter
+    # IMPROVEMENT #8: Smart Pagination (100k Limit Handling)
+    # ============================================================
+    async def fetch_data_with_retry(self, session: aiohttp.ClientSession, reporter: str, partner: str, period: str, 
                                flow_code: str = 'M,X', recursive_split: bool = True) -> Optional[Dict[str, Any]]:
         """
-        Fetches trade data with exponential backoff retry on rate limits.
+        Fetches trade data asynchronously with exponential backoff retry on rate limits.
         If data hits 100k limit and recursive_split is True, splits by month.
         """
         # If period is already monthly (length 6, e.g., '202401'), don't split further
@@ -327,85 +334,86 @@ class TradeGapETL:
         
         for attempt, delay in enumerate(self.RETRY_DELAYS + [None], 1):
             try:
-                # Respect rate limits
-                time.sleep(self.rate_limit_sleep)
+                # Respect rate limits (Async sleep)
+                await asyncio.sleep(self.rate_limit_sleep)
                 
                 logger.debug(f"Fetching: {reporter_name} -> {partner_name} (Period: {period})")
                 
                 # Start API timer
                 api_start = time.time()
-                response = requests.get(self.BASE_URL, params=params, headers=headers, timeout=60)
-                api_elapsed = time.time() - api_start
                 
-                self.metrics["total_api_calls"] += 1
-                self.metrics["total_api_time_sec"] += api_elapsed
-                
-                if response.status_code == 200:
-                    payload = response.json()
-                    data_list = payload.get('data', [])
-                    record_count = len(data_list)
+                async with session.get(self.BASE_URL, params=params, headers=headers, timeout=60) as response:
+                    api_elapsed = time.time() - api_start
                     
-                    # --- SMART PAGINATION LOGIC ---
-                    if record_count >= 100000 and recursive_split:
-                        logger.warning(f"  > HIT 100k LIMIT for {reporter_name}->{partner_name} in {period}. Switching to monthly split...")
+                    self.metrics["total_api_calls"] += 1
+                    self.metrics["total_api_time_sec"] += api_elapsed
+                    
+                    if response.status == 200:
+                        payload = await response.json()
+                        data_list = payload.get('data', [])
+                        record_count = len(data_list)
                         
-                        all_monthly_data = []
-                        # Split into 12 months
-                        for month in range(1, 13):
-                            monthly_period = f"{period}{month:02d}" # e.g. "202401"
-                            # Recursive call without split (since we are already at month level)
-                            m_payload = self.fetch_data_with_retry(reporter, partner, monthly_period, flow_code, recursive_split=False)
-                            if m_payload and 'data' in m_payload:
-                                all_monthly_data.extend(m_payload['data'])
+                        # --- SMART PAGINATION LOGIC ---
+                        if record_count >= 100000 and recursive_split:
+                            logger.warning(f"  > HIT 100k LIMIT for {reporter_name}->{partner_name} in {period}. Switching to monthly split...")
+                            
+                            all_monthly_data = []
+                            # Split into 12 months (Async recursive calls)
+                            # To be safe and not explode concurrently, we do this sequentially for simplicity in recursion
+                            for month in range(1, 13):
+                                monthly_period = f"{period}{month:02d}" # e.g. "202401"
+                                m_payload = await self.fetch_data_with_retry(session, reporter, partner, monthly_period, flow_code, recursive_split=False)
+                                if m_payload and 'data' in m_payload:
+                                    all_monthly_data.extend(m_payload['data'])
+                            
+                            logger.info(f"  > Monthly split complete. Total records: {len(all_monthly_data)}")
+                            return {'data': all_monthly_data}
                         
-                        logger.info(f"  > Monthly split complete. Total records: {len(all_monthly_data)}")
-                        return {'data': all_monthly_data}
+                        logger.info(f"  > Success. Records: {record_count} (API: {api_elapsed:.2f}s)")
+                        return payload
+                        
+                    elif response.status == 429:
+                        self.metrics["rate_limits_hit"] += 1
+                        
+                        if delay is None:
+                            logger.error(f"  > Rate limit 429. Max retries ({len(self.RETRY_DELAYS)}) exceeded.")
+                            self.metrics["api_errors"] += 1
+                            return None
+                        
+                        # Add jitter
+                        jitter = random.uniform(0, self.RETRY_JITTER_MAX)
+                        total_delay = delay + jitter
+                        
+                        logger.warning(f"  > Rate limit 429. Retry {attempt}/{len(self.RETRY_DELAYS)} "
+                                      f"in {total_delay:.1f}s (backoff: {delay}s + jitter: {jitter:.1f}s)...")
+                        await asyncio.sleep(total_delay)
+                        continue
                     
-                    logger.info(f"  > Success. Records: {record_count} (API: {api_elapsed:.2f}s)")
-                    return payload
-                    
-                elif response.status_code == 429:
-                    self.metrics["rate_limits_hit"] += 1
-                    
-                    if delay is None:
-                        logger.error(f"  > Rate limit 429. Max retries ({len(self.RETRY_DELAYS)}) exceeded.")
+                    elif response.status == 403:
+                        err_msg = await response.text()
+                        if "quota" in err_msg.lower():
+                            logger.critical(f"  > 🛑 API QUOTA EXCEEDED: {err_msg}")
+                            raise QuotaExceededError("API Quota limit reached.")
+                        
+                        logger.error(f"  > API Forbidden (403): {err_msg}")
+                        self.metrics["api_errors"] += 1
+                        return None
+                        
+                    else:
+                        text_err = await response.text()
+                        logger.error(f"  > API Error {response.status}: {text_err[:200]}")
                         self.metrics["api_errors"] += 1
                         return None
                     
-                    # Add jitter to prevent thundering herd
-                    jitter = random.uniform(0, self.RETRY_JITTER_MAX)
-                    total_delay = delay + jitter
-                    
-                    logger.warning(f"  > Rate limit 429. Retry {attempt}/{len(self.RETRY_DELAYS)} "
-                                  f"in {total_delay:.1f}s (backoff: {delay}s + jitter: {jitter:.1f}s)...")
-                    time.sleep(total_delay)
-                    continue
-                
-                elif response.status_code == 403:
-                    # Comtrade specific: 403 means Quota Exceeded (usually)
-                    # Example msg: "Out of call volume quota. Quota will be replenished in 02:57:36."
-                    err_msg = response.text
-                    if "quota" in err_msg.lower():
-                        logger.critical(f"  > 🛑 API QUOTA EXCEEDED: {err_msg}")
-                        raise QuotaExceededError("API Quota limit reached. Stopping pipeline safely.")
-                    
-                    logger.error(f"  > API Forbidden (403): {err_msg}")
-                    self.metrics["api_errors"] += 1
-                    return None
-                    
-                else:
-                    logger.error(f"  > API Error {response.status_code}: {response.text[:200]}")
-                    self.metrics["api_errors"] += 1
-                    return None
-                    
-            except requests.exceptions.Timeout:
+            except QuotaExceededError:
+                raise  # Re-raise strict
+            except asyncio.TimeoutError:
                 logger.error(f"  > Request timeout (attempt {attempt})")
                 if delay:
-                    time.sleep(delay)
+                    await asyncio.sleep(delay)
                     continue
                 self.metrics["api_errors"] += 1
                 return None
-                
             except Exception as e:
                 logger.error(f"  > Network Exception: {e}")
                 self.metrics["api_errors"] += 1
@@ -431,7 +439,7 @@ class TradeGapETL:
         if 'partnerCode' in df.columns:
             df['partner_iso'] = df['partnerCode'].apply(self.get_iso_from_m49)
 
-        # Log only truly missing mappings (after normalization)
+        # Log only truly missing mappings
         if 'reporter_iso' in df.columns:
             missing_mask = df['reporter_iso'].isna()
             if missing_mask.any():
@@ -453,21 +461,15 @@ class TradeGapETL:
         df_clean['reporter_iso'] = df['reporter_iso']
         df_clean['partner_iso'] = df['partner_iso']
 
-        # 3. Transformations - Flow Codes Normalization
+        # 3. Transformations
         flow_map = {'Import': 'M', 'Export': 'X', 1: 'M', 2: 'X', 'M': 'M', 'X': 'X'}
         df_clean['flow_code'] = df_clean['flow_code'].map(flow_map).fillna(df_clean['flow_code'])
 
-        # ============================================================
-        # IMPROVEMENT #9: HS Code Standardization & Type Safety
-        # ============================================================
-        
-        # Standardize HS Code to 6 digits (International Standard)
-        # Some countries report 8 or 10 digits (National Tariff Lines), which breaks matching.
+        # HS Code Standardization
         df_clean['hs_code'] = df_clean['hs_code'].astype(str).str.strip()
-        # Ensure at least 6 digits if possible, or take first 6
         df_clean['hs_code'] = df_clean['hs_code'].apply(lambda x: x[:6] if len(x) >= 6 else x)
 
-        # Type Safety: Force primary_value_usd to float
+        # Type Safety
         df_clean['primary_value_usd'] = pd.to_numeric(df_clean['primary_value_usd'], errors='coerce').fillna(0.0)
 
         # Drop rows with missing mappings
@@ -500,8 +502,8 @@ class TradeGapETL:
                               partner_iso: str, period_year: str, 
                               table_name: str = 'trade_flows') -> float:
         """
-        Idempotent DB Load with timing metrics.
-        Returns: DB operation time in seconds.
+        Idempotent DB Load using PostgreSQL Insert ON CONFLICT (Upsert).
+        This eliminates the need for a separate DELETE step and reduces locking.
         """
         if df.empty:
             return 0.0
@@ -509,66 +511,35 @@ class TradeGapETL:
         db_start = time.time()
         
         try:
+            # Prepare data list for bulk insert
+            records = df.to_dict(orient='records')
+            
+            # Create the Insert statement
+            insert_stmt = insert(text(table_name)).values(records)
+            
+            # Define Upsert clause: Update primary_value_usd on conflict
+            # Constraint match must align with UNIQUE INDEX in schema.sql
+            upsert_stmt = insert_stmt.on_conflict_do_update(
+                index_elements=['period', 'reporter_iso', 'partner_iso', 'flow_code', 'hs_code'],
+                set_={
+                    'primary_value_usd': insert_stmt.excluded.primary_value_usd,
+                    'created_at': datetime.datetime.utcnow()
+                }
+            )
+
             with self.engine.begin() as conn:
-                # 1. Delete Existing Data (Idempotency) - FIXED: Include flow_code
-                # This ensures we only delete matching records before insert
-                delete_query = text(f"""
-                    DELETE FROM {table_name}
-                    WHERE reporter_iso = :reporter_iso
-                      AND partner_iso = :partner_iso
-                      AND period >= :start_date AND period <= :end_date
-                """)
+                conn.execute(upsert_stmt)
                 
-                start_date = f"{period_year}-01-01"
-                end_date = f"{period_year}-12-31"
-                
-                result = conn.execute(delete_query, {
-                    "reporter_iso": reporter_iso,
-                    "partner_iso": partner_iso,
-                    "start_date": start_date,
-                    "end_date": end_date
-                })
-                
-                deleted_count = result.rowcount
-                if deleted_count > 0:
-                    logger.debug(f"  > Cleaned up {deleted_count} old rows (Idempotency)")
-                
-                # 2. Check Data Consistency (Period Match)
-                # Ensure we are not accidentally inserting data from a different year
-                df['year_check'] = pd.to_datetime(df['period']).dt.year.astype(str)
-                invalid_years = df[df['year_check'] != str(period_year)]
-                if not invalid_years.empty:
-                    logger.error(f"  > CRITICAL: Data contains years {invalid_years['year_check'].unique()} "
-                                 f"but processed for {period_year}. Dropping mismatching rows.")
-                    df = df[df['year_check'] == str(period_year)].copy()
-                
-                # 3. Remove duplicates from DataFrame before insert
-                # Sort first to ensure deterministic behavior (e.g. if we kept the one with max value)
-                # Here we just want consistency.
-                df.sort_values(by=['period', 'reporter_iso', 'partner_iso', 'flow_code', 'hs_code'], inplace=True)
-                
-                df_deduped = df.drop_duplicates(
-                    subset=['period', 'reporter_iso', 'partner_iso', 'flow_code', 'hs_code'],
-                    keep='first'
-                )
-                
-                if len(df_deduped) < len(df):
-                    logger.warning(f"  > Removed {len(df) - len(df_deduped)} duplicate rows before insert")
-                
-                # 3. Insert New Data
-                df_deduped.to_sql(table_name, conn, if_exists='append', index=False, 
-                         method='multi', chunksize=2000)
-                
-                db_elapsed = time.time() - db_start
-                self.metrics["total_db_time_sec"] += db_elapsed
-                self.metrics["total_records_inserted"] += len(df_deduped)
-                
-                logger.info(f"  > DB Load: Inserted {len(df_deduped)} validated rows. (DB: {db_elapsed:.2f}s)")
-                return db_elapsed
+            db_elapsed = time.time() - db_start
+            self.metrics["total_db_time_sec"] += db_elapsed
+            self.metrics["total_records_inserted"] += len(records)
+            
+            logger.info(f"  > DB Load: Upserted {len(records)} rows. (DB: {db_elapsed:.2f}s)")
+            return db_elapsed
                 
         except Exception as e:
             logger.error(f"  > DB Transaction Error: {e}")
-            return time.time() - db_start
+            raise e
 
     # ============================================================
     # IMPROVEMENT #3 & #5: Reporting
@@ -613,29 +584,31 @@ class TradeGapETL:
             logger.info(f"  Total Elapsed:       {self.metrics['total_elapsed_sec']:.1f}s")
         logger.info("=" * 60)
 
-    def run_pipeline(self):
+    async def run_pipeline(self):
         """
         Main execution method with checkpoint/resume support.
+        Async implementation with connection pooling.
         """
         self.metrics["start_time"] = datetime.datetime.utcnow().isoformat() + "Z"
         
-        logger.info(f"Starting Trade Gap Analysis Pipeline")
+        logger.info(f"Starting Trade Gap Analysis Pipeline (Async)")
         logger.info(f"Periods: {self.target_periods}")
-        logger.info(f"Target Partner: {self.target_partner_m49} (Russia)")
+        # Identify ISO code for target (Russia = 643)
+        target_iso = self.get_iso_from_m49(self.target_partner_m49)
+        if not target_iso:
+             logger.error(f"Target partner M49 {self.target_partner_m49} not found in config. Aborting.")
+             return
+
+        logger.info(f"Target Partner: {target_iso} (M49: {self.target_partner_m49})")
         logger.info(f"Resume Mode: {self.resume}")
         
         if not self.country_mapping:
             logger.error("No country mapping loaded. Aborting.")
             return
         
-        # Reporters list (excluding Russia)
+        # Reporters list (excluding Target)
         reporters = [k for k in self.country_mapping.keys() if k != self.target_partner_m49]
-        target_partner_iso = self.get_iso_from_m49(self.target_partner_m49)
         
-        if not target_partner_iso:
-            logger.error("Target Partner ISO not found in mapping. Aborting.")
-            return
-
         # Priority Queue
         PRIORITY_ISOS = [
             'CHN', 'TUR', 'IND', 'DEU', 'ITA', 'NLD', 'FRA',
@@ -673,130 +646,147 @@ class TradeGapETL:
                 except ValueError:
                     logger.warning("Checkpoint period not found, starting fresh.")
 
-        # --- Iterate Over Each Period ---
-        for period_idx, current_period in enumerate(self.target_periods):
-            # Skip already completed periods
-            if period_idx < start_period_idx:
-                continue
-                
-            self.no_data_countries[current_period] = []
+        # --- AIOHTTP Session Management ---
+        # Connection Pooling: Limit concurrent connections to avoid local port exhaustion or triggering aggressive WAFs
+        connector = aiohttp.TCPConnector(limit=10, ttl_dns_cache=300)
+        timeout = aiohttp.ClientTimeout(total=None) # We handle timeouts per request
+        
+        async with aiohttp.ClientSession(connector=connector, timeout=timeout) as session:
             
-            logger.info(f"\n{'=' * 60}")
-            logger.info(f"STARTING PERIOD: {current_period}")
-            logger.info(f"{'=' * 60}")
-            
-            # Determine starting country index for this period
-            country_start = start_country_idx if period_idx == start_period_idx else 0
-            
-            for idx, country_code in enumerate(tqdm(reporters_sorted, 
-                                                      desc=f"Period {current_period}", 
-                                                      unit="country")):
-                # Skip already processed countries (for resume)
-                if idx < country_start:
+            # --- Iterate Over Each Period ---
+            for period_idx, current_period in enumerate(self.target_periods):
+                # Skip already completed periods
+                if period_idx < start_period_idx:
                     continue
                     
-                country_iso = self.get_iso_from_m49(country_code)
-                if not country_iso:
-                    continue
+                self.no_data_countries[current_period] = []
                 
-                country_start_time = time.time()
-                logger.info(f"[{current_period}] [{idx + 1}/{total_countries}] Processing {country_iso}...")
+                logger.info(f"\n{'=' * 60}")
+                logger.info(f"STARTING PERIOD: {current_period}")
+                logger.info(f"{'=' * 60}")
+                
+                # Determine starting country index for this period
+                country_start = start_country_idx if period_idx == start_period_idx else 0
+                
+                # Tqdm works fine with sync iterator in async function
+                for idx, country_code in enumerate(tqdm(reporters_sorted, 
+                                                          desc=f"Period {current_period}", 
+                                                          unit="country")):
+                    # Skip already processed countries (for resume)
+                    if idx < country_start:
+                        continue
+                        
+                    country_iso = self.get_iso_from_m49(country_code)
+                    if not country_iso:
+                        continue
+                    
+                    country_start_time = time.time()
+                    logger.info(f"[{current_period}] [{idx + 1}/{total_countries}] Processing {country_iso}...")
 
-                while True:  # Retry loop for Key Rotation
-                    try:
-                        # Fetch data with retry
-                        data_direct = self.fetch_data_with_retry(
-                            reporter=country_code,
-                            partner=self.target_partner_m49,
-                            period=current_period
-                        )
-                        
-                        db_time = 0.0
-                        records = 0
-                        
-                        if data_direct is not None:
-                            # Success (either data or empty list)
-                            df_direct = self.clean_and_validate_data(data_direct)
-                            records = len(df_direct)
+                    while True:  # Retry loop for Key Rotation
+                        try:
+                            # Fetch data with retry (Async)
+                            data_direct = await self.fetch_data_with_retry(
+                                session=session,
+                                reporter=country_code,
+                                partner=self.target_partner_m49,
+                                period=current_period
+                            )
                             
-                            if not df_direct.empty:
-                                db_time = self.load_to_db_idempotent(
-                                    df_direct,
-                                    reporter_iso=country_iso,
-                                    partner_iso=target_partner_iso,
-                                    period_year=current_period
-                                )
-                                self.metrics["countries_with_data"] += 1
-                                logger.info(f"  > Saved {records} records.")
+                            db_time = 0.0
+                            records = 0
+                            
+                            if data_direct is not None:
+                                # Success (either data or empty list)
+                                # CPU Bound: validation (Synchronous is fine for now)
+                                df_direct = self.clean_and_validate_data(data_direct)
+                                records = len(df_direct)
+                                
+                                if not df_direct.empty:
+                                    try:
+                                        # DB Operations (Synchronous blocking, but safe)
+                                        db_time = self.load_to_db_idempotent(
+                                            df_direct,
+                                            reporter_iso=country_iso,
+                                            partner_iso=target_iso,
+                                            period_year=current_period
+                                        )
+                                        self.metrics["countries_with_data"] += 1
+                                        logger.info(f"  > Saved {records} records.")
+                                    except Exception as e:
+                                        logger.error(f"  > Failed to save {country_iso}: {e}")
+                                        self.metrics["api_errors"] += 1 
+                                else:
+                                    # Success but no data found
+                                    self.no_data_countries[current_period].append(country_iso)
+                                    self.metrics["countries_no_data"] += 1
+                                    logger.info(f"  > No trade data found for {country_iso}.")
                             else:
-                                # Success but no data found
-                                self.no_data_countries[current_period].append(country_iso)
-                                self.metrics["countries_no_data"] += 1
-                                logger.info(f"  > No trade data found for {country_iso}.")
-                        else:
-                            # Improvement #1: Handle API Errors correctly
-                            # Do NOT add to no_data_countries if API failed
-                            logger.error(f"  > SKIPPING {country_iso} due to API Error (not marking as 'no data').")
-                            self.metrics["api_errors"] += 1
-                        
-                        # Record per-country metrics
-                        country_elapsed = time.time() - country_start_time
-                        self.metrics["countries_processed"] += 1
-                        self.metrics["per_country"].append({
-                            "period": current_period,
-                            "country_iso": country_iso,
-                            "records": records,
-                            "total_time_sec": round(country_elapsed, 2),
-                            "db_time_sec": round(db_time, 2)
-                        })
-                        
-                        # Save checkpoint after each country (ONLY if successful)
-                        self.save_checkpoint(current_period, idx, country_iso)
-                        
-                        # Break the while loop on success/handled failure
-                        break
+                                logger.error(f"  > SKIPPING {country_iso} due to API Error (not marking as 'no data').")
+                                self.metrics["api_errors"] += 1
+                            
+                            # Record per-country metrics
+                            country_elapsed = time.time() - country_start_time
+                            self.metrics["countries_processed"] += 1
+                            self.metrics["per_country"].append({
+                                "period": current_period,
+                                "country_iso": country_iso,
+                                "records": records,
+                                "total_time_sec": round(country_elapsed, 2),
+                                "db_time_sec": round(db_time, 2)
+                            })
+                            
+                            # Save checkpoint after each country (ONLY if successful)
+                            self.save_checkpoint(current_period, idx, country_iso)
+                            
+                            # Break the while loop
+                            break
 
-                    except QuotaExceededError as e:
-                        # KEY ROTATION ATTEMPT
-                        if self.rotate_key():
-                            # Key rotated successfully, continue while loop to retry same country
-                            continue
-                        
-                        # If no more keys:
-                        logger.critical(f"\n{'!'*60}\n🛑 QUOTA EXCEEDED (All Keys Exhausted): {e}\n{'!'*60}")
-                        logger.info(f"Stopping immediately. Last safe checkpoint: {country_iso} ({idx})")
-                        logger.info("👉 Resume later with: python etl.py --resume")
-                        
-                        # Save metrics and exit loops
-                        self.save_metrics()
-                        return  # Exit the entire pipeline immediately
+                        except QuotaExceededError as e:
+                            # KEY ROTATION ATTEMPT
+                            if self.rotate_key():
+                                # Key rotated successfully, continue
+                                continue
+                            
+                            # If no more keys:
+                            logger.critical(f"\n{'!'*60}\n🛑 QUOTA EXCEEDED (All Keys Exhausted): {e}\n{'!'*60}")
+                            logger.info(f"Stopping immediately. Last safe checkpoint: {country_iso} ({idx})")
+                            
+                            self.save_metrics()
+                            return  # Exit pipeline
 
-            
-            # Reset start index for subsequent periods
-            start_country_idx = 0
+                # Reset start index for subsequent periods
+                start_country_idx = 0
         
         # Pipeline completed successfully
         self.clear_checkpoint()
         self.save_no_data_report()
         self.save_metrics()
         self.print_summary()
-        
-        logger.info("Pipeline Execution Completed.")
 
 
 if __name__ == "__main__":
-    # ============================================================
-    # IMPROVEMENT #7: Command-line --resume flag
-    # ============================================================
-    parser = argparse.ArgumentParser(description="Trade Gap ETL Pipeline")
-    parser.add_argument('--resume', action='store_true', 
-                        help='Resume from last checkpoint')
-    parser.add_argument('--debug', action='store_true',
-                        help='Enable DEBUG level logging')
+    # Ensure logs directory exists
+    Path("analizciktilari").mkdir(exist_ok=True)
+    
+    parser = argparse.ArgumentParser(description="Trade Gap Analyzer ETL (Async)")
+    parser.add_argument("--resume", action="store_true", help="Resume from last checkpoint")
+    parser.add_argument("--debug", action="store_true", help="Enable DEBUG logging")
     args = parser.parse_args()
     
     if args.debug:
         logger = setup_logging(logging.DEBUG)
     
-    etl = TradeGapETL(resume=args.resume)
-    etl.run_pipeline()
+    pipeline = TradeGapETL(resume=args.resume)
+    
+    try:
+        # Run the async pipeline
+        asyncio.run(pipeline.run_pipeline())
+    except KeyboardInterrupt:
+        logger.warning("\n⚠️ Process interrupted by user.")
+        pipeline.save_metrics()
+        sys.exit(0)
+    except Exception as e:
+        logger.critical(f"\n🛑 Fatal Error: {e}")
+        pipeline.save_metrics()
+        raise

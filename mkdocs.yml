@@ -1,0 +1,77 @@
+# MkDocs Configuration
+# Item #28: Documentation with MkDocs
+
+site_name: Trade Gap Analyzer
+site_description: ETL and Analysis pipeline for detecting trade discrepancies
+site_author: kagandms
+repo_url: https://github.com/kagandms/trade_gap_analyzer
+repo_name: kagandms/trade_gap_analyzer
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - content.code.copy
+    - content.code.annotate
+
+plugins:
+  - search
+  - autorefs
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - admonition
+  - pymdownx.details
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Getting Started:
+    - Installation: getting-started/installation.md
+    - Quick Start: getting-started/quickstart.md
+    - Docker Setup: getting-started/docker.md
+  - User Guide:
+    - ETL Pipeline: user-guide/etl.md
+    - Analysis: user-guide/analysis.md
+    - Visualization: user-guide/visualization.md
+    - Dashboard: user-guide/dashboard.md
+  - API Reference:
+    - etl.py: api/etl.md
+    - analysis.py: api/analysis.md
+    - async_etl.py: api/async_etl.md
+  - Development:
+    - Contributing: development/contributing.md
+    - Testing: development/testing.md
+    - Architecture: development/architecture.md
+  - Changelog: changelog.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/kagandms
