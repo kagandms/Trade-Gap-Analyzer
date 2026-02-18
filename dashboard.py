@@ -127,7 +127,58 @@ st.markdown("""
 
 
 
+
+# HS-2 Code Descriptions (Comprehensive)
+HS2_NAMES = {
+    '01': 'Live Animals', '02': 'Meat', '03': 'Fish & Seafood', '04': 'Dairy Products',
+    '05': 'Animal Products', '06': 'Live Trees & Plants', '07': 'Vegetables', '08': 'Fruits & Nuts',
+    '09': 'Coffee, Tea, Spices', '10': 'Cereals', '11': 'Milling Products', '12': 'Oil Seeds',
+    '13': 'Lac, Gums, Resins', '14': 'Vegetable Plaiting', '15': 'Animal/Veg Fats & Oils',
+    '16': 'Prep. of Meat/Fish', '17': 'Sugars', '18': 'Cocoa', '19': 'Cereal Preps',
+    '20': 'Veg/Fruit Preps', '21': 'Misc. Edible Preps', '22': 'Beverages & Spirits',
+    '23': 'Food Residues', '24': 'Tobacco', '25': 'Salt, Sulphur, Earths', '26': 'Ores, Slag, Ash',
+    '27': 'Mineral Fuels & Oils', '28': 'Inorganic Chemicals', '29': 'Organic Chemicals',
+    '30': 'Pharmaceuticals', '31': 'Fertilizers', '32': 'Tanning/Dyeing Extracts',
+    '33': 'Essential Oils', '34': 'Soaps & Lubricants', '35': 'Albuminoids, Glues',
+    '36': 'Explosives', '37': 'Photo Goods', '38': 'Misc. Chemical Products',
+    '39': 'Plastics', '40': 'Rubber', '41': 'Raw Hides & Skins', '42': 'Leather Goods',
+    '43': 'Furskins', '44': 'Wood', '45': 'Cork', '46': 'Manufactures of Straw',
+    '47': 'Pulp of Wood', '48': 'Paper & Paperboard', '49': 'Books, Newspapers',
+    '50': 'Silk', '51': 'Wool', '52': 'Cotton', '53': 'Vegetable Textile Fibers',
+    '54': 'Man-made Filaments', '55': 'Man-made Staple Fibers', '56': 'Wadding & Felt',
+    '57': 'Carpets', '58': 'Special Woven Fabrics', '59': 'Impregnated Fabrics',
+    '60': 'Knitted Fabrics', '61': 'Apparel (Knitted)', '62': 'Apparel (Not Knitted)',
+    '63': 'Made-up Textiles', '64': 'Footwear', '65': 'Headgear', '66': 'Umbrellas',
+    '67': 'Feathers & Flowers', '68': 'Stone/Plaster Articles', '69': 'Ceramic Products',
+    '70': 'Glass & Glassware', '71': 'Pearls, Stones, Metals', '72': 'Iron & Steel',
+    '73': 'Articles of Iron/Steel', '74': 'Copper', '75': 'Nickel', '76': 'Aluminum',
+    '78': 'Lead', '79': 'Zinc', '80': 'Tin', '81': 'Other Base Metals',
+    '82': 'Tools & Cutlery', '83': 'Misc. Base Metal Arts', '84': 'Machinery & Mech. Appliances',
+    '85': 'Electrical Machinery', '86': 'Railway/Tramway Locos', '87': 'Vehicles',
+    '88': 'Aircraft', '89': 'Ships & Boats', '90': 'Optical/Precision Inst.',
+    '91': 'Clocks & Watches', '92': 'Musical Instruments', '93': 'Arms & Ammunition',
+    '94': 'Furniture & Bedding', '95': 'Toys & Games', '96': 'Misc. Manufactured Arts',
+    '97': 'Works of Art'
+}
+
+def get_hs_desc(hs_code: str) -> str:
+    """Get description for an HS code (using first 2 digits)."""
+    if not hs_code:
+        return "Unknown"
+    
+    # Extract chapter (first 2 digits)
+    chapter = str(hs_code)[:2]
+    
+    # Get description
+    desc = HS2_NAMES.get(chapter, f"Chapter {chapter}")
+    
+    # Return formatted string (e.g., "Nuclear Reactors (8401)")
+    # For now, just return Chapter Name + Code to be specific but readable
+    return f"{desc} ({hs_code})"
+
+
 @st.cache_resource
+
 def get_engine():
     """Create cached database connection."""
     db_url = os.getenv("DATABASE_URL")
@@ -241,17 +292,11 @@ def main():
     with right_col:
         st.subheader("🏭 Sectoral Breakdown (HS-2)")
         
-        hs2_names = {
-            '84': 'Machinery', '85': 'Electronics', '87': 'Vehicles',
-            '39': 'Plastics', '29': 'Org. Chemicals', '30': 'Pharma',
-            '73': 'Iron/Steel', '90': 'Instruments', '27': 'Fuels', '72': 'Iron'
-        }
-        
         sectors = df[(df['partner_iso'] == 'RUS') & (df['flow_code'] == 'X')]\
             .groupby('hs2_code')['total_value'].sum()\
             .sort_values(ascending=False).head(10)
         
-        sectors.index = sectors.index.map(lambda x: hs2_names.get(x, x))
+        sectors.index = sectors.index.map(lambda x: HS2_NAMES.get(x, x))
         
         fig = px.pie(
             values=sectors.values,
