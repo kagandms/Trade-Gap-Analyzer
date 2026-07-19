@@ -1,11 +1,13 @@
-
 import os
+from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 
-# Credentials from .env (parsed)
-PROJECT_ID = "lpjequschzwyhjgdjmkb"
-PASSWORD = "ksd1461TRtr"
-REGION_HOST = "aws-1-eu-central-1.pooler.supabase.com"
+# Load credentials from .env
+load_dotenv()
+
+PROJECT_ID = os.getenv("SUPABASE_PROJECT_ID", "your_project_id")
+PASSWORD = os.getenv("POSTGRES_PASSWORD", "your_password")
+REGION_HOST = os.getenv("SUPABASE_REGION_HOST", "aws-0-eu-central-1.pooler.supabase.com")
 
 # Connection Strings to Test
 variants = [
