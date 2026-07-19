@@ -13,7 +13,8 @@ from typing import Optional, Dict, List, Any, Union
 
 import aiohttp
 import pandas as pd
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine, text, Table, MetaData
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.dialects.postgresql import insert
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field, field_validator, ValidationError
@@ -514,8 +515,10 @@ class TradeGapETL:
             # Prepare data list for bulk insert
             records = df.to_dict(orient='records')
             
-            # Create the Insert statement
-            insert_stmt = insert(text(table_name)).values(records)
+            # Create the Insert statement using Table reflection
+            metadata = MetaData()
+            trade_flows_table = Table(table_name, metadata, autoload_with=self.engine)
+            insert_stmt = insert(trade_flows_table).values(records)
             
             # Define Upsert clause: Update primary_value_usd on conflict
             # Constraint match must align with UNIQUE INDEX in schema.sql
